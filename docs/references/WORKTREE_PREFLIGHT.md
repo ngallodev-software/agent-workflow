@@ -2,7 +2,7 @@
 
 This is an agent/operator procedure, not an `agent-workflow` runtime
 dependency. The application must remain buildable and usable when the optional
-codebase-memory MCP service is unavailable.
+codebase-memory-cli is unavailable.
 
 ## Safety invariant
 
@@ -17,19 +17,16 @@ Before structural code discovery or implementation in a new worktree:
 
 1. Confirm the exact worktree root, branch, baseline revision, and initial
    porcelain status.
-2. Probe the optional `codebase-memory-mcp` service once. If it is available,
-   generate a **full, non-persistent** index for that exact worktree:
+2. Probe the optional `codebase-memory-cli` once with `codebase-memory-cli status`.
+   If it is available, generate a **full, non-persistent** index for that exact
+   worktree (persistence is off by default):
 
    ```text
-   index_repository(
-       repo_path=<absolute worktree root>,
-       mode="full",
-       persistence=false,
-   )
+   codebase-memory-cli index <absolute worktree root> --mode full
    ```
 
-3. Confirm readiness with `index_status` for the project returned for that
-   exact root. Record the project identity, node/edge counts, readiness, and
+3. Confirm readiness with `codebase-memory-cli status` for the project returned
+   for that exact root. Record the project identity, node/edge counts, readiness, and
    worktree identity.
 4. Re-run `git status --porcelain=v2 -z`. If the optional tool created any
    repository artifact, stop using it for this run, record
@@ -89,10 +86,10 @@ graph-backed discovery or impact analysis when it was not performed.
 
 ## Optional-service boundary
 
-The MCP service is an operator tool, not a package prerequisite. Do not add it
+codebase-memory-cli is an operator tool, not a package prerequisite. Do not add it
 to `requirements.txt`, `pyproject.toml`, runtime imports, `doctor`, launch
-gates, installer behavior, or release health checks. Do not add repository MCP
-configuration merely to hide an unavailable service.
+gates, installer behavior, or release health checks. Do not add repository tool
+configuration merely to hide an unavailable CLI.
 
 Shell searches are not equivalent indexed analysis, so label the fallback
 honestly; they are nevertheless sufficient to continue bounded
@@ -105,7 +102,7 @@ Each optional tool gets one availability probe per run. Classify the result as
 `unexpected_repository_residue`. After a non-available result, continue with
 the fallback and do not loop on the same tool. Required repository commands use
 the command catalog and RTK; their failure is handled as a real task result,
-not converted into an MCP retry.
+not converted into a CLI retry.
 
 ## Minimum preflight record
 

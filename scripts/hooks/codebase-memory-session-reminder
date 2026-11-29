@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Codex/Claude SessionStart reminder for graph-first code discovery.
 cat <<'REMINDER'
-CRITICAL - codebase-memory-mcp discovery policy:
-1. For code structure, symbols, callers, dependencies, and impact, use codebase-memory-mcp first: list_projects, search_graph, trace_path, get_code_snippet, query_graph, or get_architecture.
-2. If the repository is not indexed or stale, use a full exact-worktree index with persistence disabled by default; use repository-local persistence only when `.codebase-memory/` is pre-authorized disposable scope with host-owned cleanup.
-3. Compare Git porcelain before and after the probe. If the tool creates unauthorized residue, stop using it and fall back to grep/glob/file reads for text literals, configuration, scripts, and non-code documents.
+CRITICAL - codebase-memory-cli discovery policy:
+1. For code structure, symbols, callers, dependencies, and impact, use codebase-memory-cli first: `status`, `search`, `snippet`, `trace`, `query`, `architecture`, or `coverage`.
+2. If the repository is not indexed or stale, index it with `codebase-memory-cli index . --mode fast` (or `--mode full`) and keep persistence off, which is the default.
+3. Compare Git porcelain before and after the probe. If the CLI creates unauthorized residue, stop using it and fall back to grep/glob/file reads for text literals, configuration, scripts, and non-code documents.
 REMINDER
