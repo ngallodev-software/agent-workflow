@@ -13,18 +13,17 @@ packaging/runtime consumption, semantic equivalence, and a reversible validation
 
 1. Read the repository steering file and its sole unfinished-work register. Record the exact
    checkout, branch, dirty baseline, and requested scope; preserve unrelated changes.
-2. Before any codebase-memory-mcp query, run the bundled safety check:
+2. Before any codebase-memory-cli query, run the bundled presence check:
 
    ```bash
    bash skills/repo-simplification/scripts/ensure-codebase-memory.sh
    ```
 
-   If the configured/native executable is absent or fails its version probe, the check stops and
-   prints the explicit GitHub installation command. To opt into installation, run `--install`; it
-   shallow-clones the upstream repository into a temporary directory and delegates to its
-   maintained checksum-verifying installer. Never download or execute a remote installer
-   implicitly during analysis.
-3. Use `codebase-memory-mcp` first for definitions, callers, imports, fan-in/out, and impact.
+   The check only confirms that the `codebase-memory-cli` executable is present, executable, and
+   passes its `--version` probe. If it is absent or fails the probe, the check exits nonzero and
+   prints the fork repository URL for installation instructions. It never clones, installs, or
+   downloads anything.
+3. Use `codebase-memory-cli` first for definitions, callers, imports, fan-in/out, and impact.
    If its exact-worktree index is absent or stale, create a fresh non-persistent index and compare
    Git porcelain before and after. Use `rg` for literals, docs, manifests, and configuration.
 4. If the repository uses OpenSpec, run the bundled pinned-version safety check before querying
@@ -75,7 +74,7 @@ packaging/runtime consumption, semantic equivalence, and a reversible validation
 
 ## Existing prior art to reuse
 
-- `codebase-memory-mcp` and Agent-Workflow's `index` commands: structural search, call tracing,
+- `codebase-memory-cli` and Agent-Workflow's `index` commands: structural search, call tracing,
   change impact, durable evidence projection, and exact-worktree indexing;
 - Git porcelain and `git archive`: provenance, dirty-state preservation, and source-release proof;
 - `rg`: fast literal/config/document reference search;
@@ -83,8 +82,8 @@ packaging/runtime consumption, semantic equivalence, and a reversible validation
   target repository already uses OpenSpec;
 - `scripts/ensure-openspec.sh`: a fail-closed exact-version check and explicit, opt-in pinned npm
   installation path for OpenSpec;
-- `scripts/ensure-codebase-memory.sh`: a fail-closed executable/configuration check and explicit,
-  opt-in GitHub bootstrap through codebase-memory-mcp's maintained installer;
+- `scripts/ensure-codebase-memory.sh`: a fail-closed presence and `--version` check for the
+  `codebase-memory-cli` executable; it installs nothing;
 - Agent-Workflow's `eval validate`, `eval score`, `eval report`, `assess-sealed-runs`,
   `scripts/audit-release-assets.py`, `scripts/release-check.sh`,
   package builders, and existing pytest suites: reuse their authority instead of creating a
