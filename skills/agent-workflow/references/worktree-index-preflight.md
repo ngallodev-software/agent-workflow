@@ -12,8 +12,16 @@ starting any headless worker, native child/forked agent or interactive Herdr age
    worker's baseline. Check the installed CLI help if syntax differs:
 
    ```sh
-   cbm index --repo-path "$WORKTREE_PATH" --mode full --persistence false --json
+   cbm index --repo-path "$WORKTREE_PATH" --mode full --persistence false \
+       --index-worktree true --json
    ```
+
+   `--index-worktree true` is required: linked git worktrees are skipped by
+   default, so without it the index silently targets nothing and the run looks
+   only at the primary checkout's graph. The index is synchronous and returns
+   the final counts in its JSON summary; do not poll for a `--wait` flag that
+   this CLI does not have. `--persistence false` (the default) keeps
+   `artifact_present: false` and writes no `.codebase-memory/` into the tree.
 
 3. Wait for successful process completion. Verify `cbm projects --json` and
    `cbm status --project "$WORKTREE_PROJECT" --json` identify the canonical
