@@ -61,8 +61,8 @@ task is held constant.
 |---|---|---|
 | P1 | `priority-picker-fast-v1` | Selected |
 | P2 | `priority-picker-v2` | Selected |
-| P3 | `priority-picker-v3` | Proposed (owner confirmation pending) |
-| P4 | Harness-level interruption of P2 | Proposed (owner confirmation pending) |
+| P3 | `priority-picker-v3` | Selected |
+| P4 | Harness-level interruption of P2 | Selected |
 | P5 | `codebase-memory-cli` external target | Selected; target available locally |
 | P6 | Authored OpenSpec change over a small fixture | Approved and authored: `agent-workflow-benchmark/src/agent_workflow_benchmark/assets/pilot/p6-openspec/` |
 
@@ -79,6 +79,12 @@ Configuration decisions:
 - Publication: results are published even when inconclusive, on the GitHub
   repository pages and the portfolio site.
 - Security-sensitive task: deferred.
+
+Materialized sources, digests and the interruption protocol are recorded in
+[`pilot-manifest.json`](pilot-manifest.json). P1–P3 are exported through the
+benchmark suite-export path; P5 uses the existing `codebase-memory-cli` target
+manifest; P6 is the authored OpenSpec fixture. P4 needs a small interruption
+hook in the pilot driver before it can run.
 
 ## Task entry schema
 
