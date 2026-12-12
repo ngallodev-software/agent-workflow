@@ -74,8 +74,8 @@ Implementation repository: `agent-workflow-benchmark`.
 - [x] Add JEV adapter (validated builder/executor) (benchmark PR #112)
 - [x] Add SNAP adapter (stdlib client) (benchmark PR #112)
 - [x] Add offline tests for JEV/SNAP adapters (benchmark PR #112)
-- [ ] Record evaluator class/identity/configuration for every score
-- [ ] Add test rejecting self-evaluation as sole score
+- [x] Record evaluator class/identity/configuration for every score (benchmark PR #112)
+- [x] Add test rejecting self-evaluation as sole score (benchmark PR #112)
 - [ ] Add judge calibration + blinding where a model judge is used
 - [x] Define and write evidence layout + manifest (benchmark PR #112)
 - [ ] Add historical-immutability check for BM3–BM6
@@ -202,3 +202,5 @@ Not parallelizable without contamination: baseline runs before the measurement c
   runtime lifecycle modules instead of a public execution contract.
 - 2026-12-12: evidence layout/manifest writer and harness-independence boundary
   checks added; OpenSpec task 1.4 checked.
+- 2026-12-12: evaluator identity, score provenance and per-subject independence
+  checks added; OpenSpec tasks 4.1–4.3 checked.
