@@ -22,7 +22,7 @@
 
 - [x] 3.1 Define the adapter interface (`prepare`, `execute`, `collect_events`).
 - [ ] 3.2 Implement the Agent-Workflow adapter without importing private modules.
-- [ ] 3.3 Implement the native direct-agent adapter with full native tools and planning.
+- [x] 3.3 Implement the native direct-agent adapter with full native tools and planning.
 - [x] 3.4 Implement the JEV adapter using the skill's validated request builder/executor.
 - [x] 3.5 Implement the SNAP adapter using the stdlib client.
 - [x] 3.6 Preserve mechanism-specific fields in a `mechanism` object.

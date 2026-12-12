@@ -69,8 +69,8 @@ Implementation repository: `agent-workflow-benchmark`.
 - [ ] Record retry, failed-attempt, coordination, and context-transfer cost
 - [ ] Measure and report instrumentation overhead
 - [x] Add adapter interface (`prepare`, `execute`, `collect_events`) (benchmark PR #112)
-- [ ] Add Agent-Workflow adapter without private imports
-- [ ] Add native direct-agent adapter (full native capabilities)
+- [~] Add Agent-Workflow adapter without private imports (phase execution is isolated in `benchmarking/phase_adapters.py` in PR #112; it still imports the runtime lifecycle modules rather than a public execution contract)
+- [x] Add native direct-agent adapter (full native capabilities) (benchmark PR #112)
 - [x] Add JEV adapter (validated builder/executor) (benchmark PR #112)
 - [x] Add SNAP adapter (stdlib client) (benchmark PR #112)
 - [x] Add offline tests for JEV/SNAP adapters (benchmark PR #112)
@@ -181,7 +181,7 @@ Not parallelizable without contamination: baseline runs before the measurement c
 
 ## Next actions (in order)
 
-1. Implement the native and Agent-Workflow phase adapters.
+1. Define a public Agent-Workflow execution contract for its phase adapter.
 2. Migrate legacy arm/pair metrics to the event tree.
 3. Validate the pilot contract offline.
 4. Run the pilot only after the contract validation passes.
@@ -195,5 +195,8 @@ Not parallelizable without contamination: baseline runs before the measurement c
 - 2026-12-12: event-tree aggregates and stage/agent/skill/integration
   attribution added to the same benchmark PR; OpenSpec task 2.6 checked.
 - 2026-12-12: adapter interface plus JEV/SNAP adapters and offline tests added
-  to the same benchmark PR; OpenSpec tasks 3.1, 3.4–3.7 checked. Native and
-  Agent-Workflow phase adapters remain.
+  to the same benchmark PR; OpenSpec tasks 3.1, 3.4–3.7 checked.
+- 2026-12-12: phase execution moved behind native and Agent-Workflow harness
+  adapters (`prepare`/`execute`/`collect_events`); OpenSpec task 3.3 checked.
+  Task 3.2 remains partial because the Agent-Workflow adapter still imports the
+  runtime lifecycle modules instead of a public execution contract.
