@@ -66,7 +66,7 @@ Implementation repository: `agent-workflow-benchmark`.
 - [x] Add billed vs estimated cost with pricing snapshot (normalization in PR #111)
 - [~] Derive aggregates only from the event tree (measurement aggregates and attribution are event-derived in PR #112; legacy arm/pair usage still derives from phase records)
 - [x] Add attribution reports by stage/agent/skill/integration (benchmark PR #112)
-- [ ] Record retry, failed-attempt, coordination, and context-transfer cost
+- [~] Record retry, failed-attempt, coordination, and context-transfer cost (retry and failed-attempt cost derived in PR #112; coordination and context-transfer are contract fields with no harness producer yet)
 - [x] Measure and report instrumentation overhead (benchmark PR #112)
 - [x] Add adapter interface (`prepare`, `execute`, `collect_events`) (benchmark PR #112)
 - [~] Add Agent-Workflow adapter without private imports (phase execution is isolated in `benchmarking/phase_adapters.py` in PR #112; it still imports the runtime lifecycle modules rather than a public execution contract)
@@ -208,3 +208,6 @@ Not parallelizable without contamination: baseline runs before the measurement c
   separately from task cost; OpenSpec task 2.8 checked.
 - 2026-12-12: deterministic judge blinding with a commitment and calibration
   evidence with a declared agreement threshold; OpenSpec tasks 4.4–4.5 checked.
+- 2026-12-12: retry and failed-attempt cost derived from the event tree, with
+  coordination/context-transfer fields added to the contract. Task 2.7 remains
+  partial until a harness emits those fields.
