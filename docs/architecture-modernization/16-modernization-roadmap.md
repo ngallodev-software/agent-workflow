@@ -218,3 +218,7 @@ Not parallelizable without contamination: baseline runs before the measurement c
 - 2026-12-12: the Agent-Workflow phase adapter now depends on an injected
   runtime contract (D11 in the OpenSpec design); the default binding remains
   the only module importing the runtime lifecycle API. Task 3.2 stays partial.
+- 2026-12-12: pilot decisions recorded in doc 10 (executor `codex`/`gpt-6-luna`,
+  one repetition to start, pre-approved budget, semantic arms on P2/P5/P6,
+  publish results even if inconclusive, security task deferred). The P6
+  OpenSpec fixture is authored and strictly validated.

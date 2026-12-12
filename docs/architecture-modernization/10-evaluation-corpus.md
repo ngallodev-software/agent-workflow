@@ -55,6 +55,31 @@ P6 doubles as the OpenSpec integration evidence. The semantic arms (JEV/SNAP)
 run as additional configurations over P2/P5/P6 rather than new tasks, so the
 task is held constant.
 
+## Pilot selections (2026-12-12)
+
+| Pilot ID | Selected source | Decision |
+|---|---|---|
+| P1 | `priority-picker-fast-v1` | Selected |
+| P2 | `priority-picker-v2` | Selected |
+| P3 | `priority-picker-v3` | Proposed (owner confirmation pending) |
+| P4 | Harness-level interruption of P2 | Proposed (owner confirmation pending) |
+| P5 | `codebase-memory-cli` external target | Selected; target available locally |
+| P6 | Authored OpenSpec change over a small fixture | Approved and authored: `agent-workflow-benchmark/src/agent_workflow_benchmark/assets/pilot/p6-openspec/` |
+
+Configuration decisions:
+
+- Executor: `codex` with `gpt-6-luna`, already configured for both benchmark and
+  Agent-Workflow arms. An opencode/Savant executor config does not exist yet.
+- Repetitions: one per arm/task for the pilot; any decision claim needs at least
+  three paired repetitions.
+- Budget: pre-approved by the owner; no fixed per-stage cap.
+- Semantic arms: JEV/SNAP on P2, P5, P6, with AW+JEV/AW+SNAP only if the native
+  comparison is inconclusive. Skill or instruction improvements may be needed
+  before JEV/SNAP can improve Agent-Workflow.
+- Publication: results are published even when inconclusive, on the GitHub
+  repository pages and the portfolio site.
+- Security-sensitive task: deferred.
+
 ## Task entry schema
 
 Each materialized task records:
