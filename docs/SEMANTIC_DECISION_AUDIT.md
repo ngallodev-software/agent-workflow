@@ -1,5 +1,9 @@
 # Semantic Decision Audit — 0.11.6
 
+> **Historical record.** This audit describes Agent-Workflow 0.11.6. It is
+> preserved as evidence, not current guidance. Current semantic boundaries are
+> in [SEMANTIC_DECISION_COVERAGE.md](SEMANTIC_DECISION_COVERAGE.md).
+
 This audit distinguishes live semantic runtime boundaries from deterministic authority, observed facts, open-ended coding-model work, and **candidate bounded decisions** being studied for future Jev/TypeSafe use.
 
 ## Live result

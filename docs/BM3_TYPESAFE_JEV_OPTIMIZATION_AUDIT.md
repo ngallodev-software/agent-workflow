@@ -1,5 +1,10 @@
 # BM3 TypeSafe/Jev Optimization Audit
 
+> **Historical record.** This audit was written before Benchmark Round 3 and
+> describes the system at that time. It is preserved as evidence, not current
+> guidance. Current semantic boundaries are in
+> [SEMANTIC_DECISION_COVERAGE.md](../SEMANTIC_DECISION_COVERAGE.md).
+
 ## Purpose
 
 Round 2 showed substantial Agent-Workflow overhead relative to raw direct execution, but it did not include machine scoring. Before Benchmark Round 3, this audit identifies decision work that may be better served by bounded TypeSafe/Jev judgments while preserving deterministic Agent-Workflow authority.
