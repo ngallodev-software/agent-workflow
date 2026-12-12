@@ -61,9 +61,9 @@ Implementation repository: `agent-workflow-benchmark`.
 - [x] Add `experiment/v1` JSON schema to the benchmark project (benchmark PR #111)
 - [x] Add canonical experiment identity hashing + mutation tests (benchmark PR #111)
 - [ ] Add reproducibility metadata collection
-- [ ] Add event envelope schema and emission from the runner
+- [~] Add event envelope schema and emission from the runner (schema, tree validation, aggregation in PR #111; runner emission pending)
 - [x] Add token normalization without zero imputation (benchmark PR #111)
-- [ ] Add billed vs estimated cost with pricing snapshot
+- [x] Add billed vs estimated cost with pricing snapshot (normalization in PR #111)
 - [ ] Derive aggregates only from the event tree
 - [ ] Add attribution reports by stage/agent/skill/integration
 - [ ] Record retry, failed-attempt, coordination, and context-transfer cost
@@ -181,9 +181,8 @@ Not parallelizable without contamination: baseline runs before the measurement c
 
 ## Next actions (in order)
 
-1. Add the event envelope schema and emission from the benchmark runner.
-2. Add billed vs estimated cost with a pricing snapshot.
-3. Implement the native adapter and offline JEV/SNAP adapters.
+1. Wire event emission into the benchmark runner and record reproducibility metadata.
+2. Implement the native adapter and offline JEV/SNAP adapters.
 4. Validate the pilot contract offline.
 5. Run the pilot only after the contract validation passes.
 
