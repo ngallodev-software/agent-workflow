@@ -67,7 +67,7 @@ Implementation repository: `agent-workflow-benchmark`.
 - [~] Derive aggregates only from the event tree (measurement aggregates and attribution are event-derived in PR #112; legacy arm/pair usage still derives from phase records)
 - [x] Add attribution reports by stage/agent/skill/integration (benchmark PR #112)
 - [ ] Record retry, failed-attempt, coordination, and context-transfer cost
-- [ ] Measure and report instrumentation overhead
+- [x] Measure and report instrumentation overhead (benchmark PR #112)
 - [x] Add adapter interface (`prepare`, `execute`, `collect_events`) (benchmark PR #112)
 - [~] Add Agent-Workflow adapter without private imports (phase execution is isolated in `benchmarking/phase_adapters.py` in PR #112; it still imports the runtime lifecycle modules rather than a public execution contract)
 - [x] Add native direct-agent adapter (full native capabilities) (benchmark PR #112)
@@ -204,3 +204,5 @@ Not parallelizable without contamination: baseline runs before the measurement c
   checks added; OpenSpec task 1.4 checked.
 - 2026-12-12: evaluator identity, score provenance and per-subject independence
   checks added; OpenSpec tasks 4.1–4.3 checked.
+- 2026-12-12: instrumentation overhead (event-capture time and storage) reported
+  separately from task cost; OpenSpec task 2.8 checked.
