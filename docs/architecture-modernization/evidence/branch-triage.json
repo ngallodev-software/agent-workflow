@@ -1,0 +1,1223 @@
+[
+ {
+  "branch": "chore/rel-002-security-closeout",
+  "tip": "ed6a53a",
+  "last_date": "2026-10-01",
+  "deterministic": {
+   "docs_only": true,
+   "applies_cleanly_to_master": false,
+   "insertions": 32,
+   "deletions": 0,
+   "sampled_added_lines_already_in_master": 0,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 0,
+   "sampled_removed_lines": 0,
+   "has_worktree": true
+  },
+  "jev": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.0,
+    "valuable_unmerged": 0.5,
+    "abandoned_superseded": 0.14,
+    "insufficient_evidence": 0.36
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.02424185536801815,
+    "valuable_unmerged": 0.7678996324539185,
+    "abandoned_superseded": 0.0809188112616539,
+    "insufficient_evidence": 0.12693971395492554
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "REL-002 closed by merged PR #60; master SECURITY.md carries the closeout"
+ },
+ {
+  "branch": "fix/evidence-001-patch-capture",
+  "tip": "ff85ba7",
+  "last_date": "2026-10-15",
+  "deterministic": {
+   "docs_only": true,
+   "applies_cleanly_to_master": false,
+   "insertions": 0,
+   "deletions": 0,
+   "sampled_added_lines_already_in_master": 0,
+   "sampled_added_lines": 0,
+   "sampled_removed_lines_still_in_master": 0,
+   "sampled_removed_lines": 0,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.0,
+    "valuable_unmerged": 0.01,
+    "abandoned_superseded": 0.52,
+    "insufficient_evidence": 0.47
+   }
+  },
+  "snap": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.005820474587380886,
+    "valuable_unmerged": 0.04448793828487396,
+    "abandoned_superseded": 0.5319969058036804,
+    "insufficient_evidence": 0.4176945984363556
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "empty diff (0 lines); fixture-only commits"
+ },
+ {
+  "branch": "fix/open-github-issues",
+  "tip": "f59ec15",
+  "last_date": "2026-12-07",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 229,
+   "deletions": 133,
+   "sampled_added_lines_already_in_master": 18,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 1,
+   "sampled_removed_lines": 20,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "insufficient_evidence",
+   "probabilities": {
+    "regression_fix": 0.28,
+    "valuable_unmerged": 0.16,
+    "abandoned_superseded": 0.14,
+    "insufficient_evidence": 0.42
+   }
+  },
+  "snap": {
+   "choice": "regression_fix",
+   "probabilities": {
+    "regression_fix": 0.5448179244995117,
+    "valuable_unmerged": 0.15871793031692505,
+    "abandoned_superseded": 0.10948852449655533,
+    "insufficient_evidence": 0.1869756430387497
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "PR #91 merged; 23/25 sampled added lines already in master"
+ },
+ {
+  "branch": "fix/prompt-pack-continuation-recovery",
+  "tip": "82fd8ad",
+  "last_date": "2026-08-29",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 473,
+   "deletions": 11,
+   "sampled_added_lines_already_in_master": 20,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 1,
+   "sampled_removed_lines": 7,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.09,
+    "valuable_unmerged": 0.04,
+    "abandoned_superseded": 0.76,
+    "insufficient_evidence": 0.11
+   }
+  },
+  "snap": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.0019520920468494296,
+    "valuable_unmerged": 0.015874680131673813,
+    "abandoned_superseded": 0.9655256867408752,
+    "insufficient_evidence": 0.016647519543766975
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "20/20 sampled added lines already in master"
+ },
+ {
+  "branch": "impl/aw-gitdir-001",
+  "tip": "a6c9b22",
+  "last_date": "2026-08-30",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 59,
+   "deletions": 4,
+   "sampled_added_lines_already_in_master": 11,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 1,
+   "sampled_removed_lines": 3,
+   "has_worktree": true
+  },
+  "jev": {
+   "choice": "regression_fix",
+   "probabilities": {
+    "regression_fix": 0.43,
+    "valuable_unmerged": 0.15,
+    "abandoned_superseded": 0.04,
+    "insufficient_evidence": 0.38
+   }
+  },
+  "snap": {
+   "choice": "regression_fix",
+   "probabilities": {
+    "regression_fix": 0.8730477690696716,
+    "valuable_unmerged": 0.06361386924982071,
+    "abandoned_superseded": 0.015661178156733513,
+    "insufficient_evidence": 0.04767712950706482
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "administrative_dir and --add-dir already in master"
+ },
+ {
+  "branch": "impl/benchmark-man-page-20260801",
+  "tip": "e630cab",
+  "last_date": "2026-08-02",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 251,
+   "deletions": 1,
+   "sampled_added_lines_already_in_master": 0,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 0,
+   "sampled_removed_lines": 1,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.0,
+    "valuable_unmerged": 0.72,
+    "abandoned_superseded": 0.09,
+    "insufficient_evidence": 0.19
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.029692502692341805,
+    "valuable_unmerged": 0.772491991519928,
+    "abandoned_superseded": 0.07284765690565109,
+    "insufficient_evidence": 0.1249677911400795
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "master man page is newer (0.11.6 vs 0.7.6)"
+ },
+ {
+  "branch": "impl/comp-001",
+  "tip": "d2e05ca",
+  "last_date": "2026-08-30",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 291,
+   "deletions": 6,
+   "sampled_added_lines_already_in_master": 17,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 1,
+   "sampled_removed_lines": 5,
+   "has_worktree": true
+  },
+  "jev": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.36,
+    "valuable_unmerged": 0.39,
+    "abandoned_superseded": 0.04,
+    "insufficient_evidence": 0.21
+   }
+  },
+  "snap": {
+   "choice": "regression_fix",
+   "probabilities": {
+    "regression_fix": 0.5837818384170532,
+    "valuable_unmerged": 0.26470619440078735,
+    "abandoned_superseded": 0.043433938175439835,
+    "insufficient_evidence": 0.1080780029296875
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "sidecar handling present in master; 22/25 lines"
+ },
+ {
+  "branch": "impl/h0-00",
+  "tip": "9a0d5df",
+  "last_date": "2026-09-17",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 309,
+   "deletions": 5,
+   "sampled_added_lines_already_in_master": 4,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 0,
+   "sampled_removed_lines": 3,
+   "has_worktree": true
+  },
+  "jev": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.01,
+    "valuable_unmerged": 0.13,
+    "abandoned_superseded": 0.84,
+    "insufficient_evidence": 0.02
+   }
+  },
+  "snap": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.00278467801399529,
+    "valuable_unmerged": 0.24132877588272095,
+    "abandoned_superseded": 0.6982234120368958,
+    "insufficient_evidence": 0.057663124054670334
+   }
+  },
+  "disposition": "historical_evidence",
+  "confidence": "high",
+  "reason": "handoff artifacts for retired TypeSafe host plugin"
+ },
+ {
+  "branch": "impl/h0-00-retry3",
+  "tip": "df21bcc",
+  "last_date": "2026-09-18",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": true,
+   "insertions": 103,
+   "deletions": 0,
+   "sampled_added_lines_already_in_master": 4,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 0,
+   "sampled_removed_lines": 0,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.0,
+    "valuable_unmerged": 0.39,
+    "abandoned_superseded": 0.55,
+    "insufficient_evidence": 0.06
+   }
+  },
+  "snap": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.0010714777745306492,
+    "valuable_unmerged": 0.06562210619449615,
+    "abandoned_superseded": 0.914164662361145,
+    "insufficient_evidence": 0.019141804426908493
+   }
+  },
+  "disposition": "historical_evidence",
+  "confidence": "high",
+  "reason": "handoff artifacts only"
+ },
+ {
+  "branch": "impl/h0-00-retry4",
+  "tip": "baa6d24",
+  "last_date": "2026-09-18",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": true,
+   "insertions": 96,
+   "deletions": 0,
+   "sampled_added_lines_already_in_master": 4,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 0,
+   "sampled_removed_lines": 0,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.0,
+    "valuable_unmerged": 0.46,
+    "abandoned_superseded": 0.47,
+    "insufficient_evidence": 0.07
+   }
+  },
+  "snap": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.0011720821494236588,
+    "valuable_unmerged": 0.05103761702775955,
+    "abandoned_superseded": 0.9290228486061096,
+    "insufficient_evidence": 0.018767492845654488
+   }
+  },
+  "disposition": "historical_evidence",
+  "confidence": "high",
+  "reason": "handoff artifacts only"
+ },
+ {
+  "branch": "impl/h0-01",
+  "tip": "daf4ca3",
+  "last_date": "2026-09-17",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 29,
+   "deletions": 5,
+   "sampled_added_lines_already_in_master": 14,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 0,
+   "sampled_removed_lines": 3,
+   "has_worktree": true
+  },
+  "jev": {
+   "choice": "insufficient_evidence",
+   "probabilities": {
+    "regression_fix": 0.04,
+    "valuable_unmerged": 0.21,
+    "abandoned_superseded": 0.27,
+    "insufficient_evidence": 0.48
+   }
+  },
+  "snap": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.017923738807439804,
+    "valuable_unmerged": 0.1831635683774948,
+    "abandoned_superseded": 0.5792120099067688,
+    "insufficient_evidence": 0.21970072388648987
+   }
+  },
+  "disposition": "historical_evidence",
+  "confidence": "medium",
+  "reason": "plugin-host docs; plugin retired"
+ },
+ {
+  "branch": "impl/hard-002-rerun-20260726",
+  "tip": "a4c7400",
+  "last_date": "2026-07-26",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 637,
+   "deletions": 229,
+   "sampled_added_lines_already_in_master": 0,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 1,
+   "sampled_removed_lines": 20,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "insufficient_evidence",
+   "probabilities": {
+    "regression_fix": 0.03,
+    "valuable_unmerged": 0.24,
+    "abandoned_superseded": 0.35,
+    "insufficient_evidence": 0.38
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.03236761689186096,
+    "valuable_unmerged": 0.6023129820823669,
+    "abandoned_superseded": 0.20043419301509857,
+    "insufficient_evidence": 0.1648852527141571
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "12/12 added defs/classes present in master"
+ },
+ {
+  "branch": "impl/hard-005",
+  "tip": "1973eff",
+  "last_date": "2026-07-26",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 688,
+   "deletions": 143,
+   "sampled_added_lines_already_in_master": 9,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 5,
+   "sampled_removed_lines": 20,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.05,
+    "valuable_unmerged": 0.45,
+    "abandoned_superseded": 0.15,
+    "insufficient_evidence": 0.35
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.04308074712753296,
+    "valuable_unmerged": 0.6827749609947205,
+    "abandoned_superseded": 0.13506656885147095,
+    "insufficient_evidence": 0.13907775282859802
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "12/12 added defs/classes present in master"
+ },
+ {
+  "branch": "impl/hook-dogfood-001",
+  "tip": "b86fc0a",
+  "last_date": "2026-07-26",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 236,
+   "deletions": 20,
+   "sampled_added_lines_already_in_master": 15,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 3,
+   "sampled_removed_lines": 18,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "insufficient_evidence",
+   "probabilities": {
+    "regression_fix": 0.28,
+    "valuable_unmerged": 0.17,
+    "abandoned_superseded": 0.07,
+    "insufficient_evidence": 0.48
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.1379982829093933,
+    "valuable_unmerged": 0.5863867402076721,
+    "abandoned_superseded": 0.1431015282869339,
+    "insufficient_evidence": 0.13251347839832306
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "5/6 added functions present in master"
+ },
+ {
+  "branch": "impl/lease-001",
+  "tip": "4b265e8",
+  "last_date": "2026-08-30",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 173,
+   "deletions": 6,
+   "sampled_added_lines_already_in_master": 18,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 0,
+   "sampled_removed_lines": 4,
+   "has_worktree": true
+  },
+  "jev": {
+   "choice": "insufficient_evidence",
+   "probabilities": {
+    "regression_fix": 0.1,
+    "valuable_unmerged": 0.36,
+    "abandoned_superseded": 0.04,
+    "insufficient_evidence": 0.5
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.06087727099657059,
+    "valuable_unmerged": 0.627680778503418,
+    "abandoned_superseded": 0.11832617223262787,
+    "insufficient_evidence": 0.19311584532260895
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "retire_external present in master; 23/25 lines"
+ },
+ {
+  "branch": "impl/msg-001-acceptance-r4",
+  "tip": "8e8404d",
+  "last_date": "2026-07-29",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 373,
+   "deletions": 3,
+   "sampled_added_lines_already_in_master": 9,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 0,
+   "sampled_removed_lines": 3,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.15,
+    "valuable_unmerged": 0.29,
+    "abandoned_superseded": 0.29,
+    "insufficient_evidence": 0.27
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.08779491484165192,
+    "valuable_unmerged": 0.5375875234603882,
+    "abandoned_superseded": 0.233649343252182,
+    "insufficient_evidence": 0.1409682035446167
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "medium",
+  "reason": "durable inbox later implemented differently; 9/20 lines"
+ },
+ {
+  "branch": "impl/msg-001-acceptance-repair-r3",
+  "tip": "1a2f017",
+  "last_date": "2026-07-29",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 328,
+   "deletions": 3,
+   "sampled_added_lines_already_in_master": 9,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 0,
+   "sampled_removed_lines": 3,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.06,
+    "valuable_unmerged": 0.18,
+    "abandoned_superseded": 0.58,
+    "insufficient_evidence": 0.18
+   }
+  },
+  "snap": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.04641614109277725,
+    "valuable_unmerged": 0.37752166390419006,
+    "abandoned_superseded": 0.46585437655448914,
+    "insufficient_evidence": 0.11020779609680176
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "medium",
+  "reason": "subset of the r4 work"
+ },
+ {
+  "branch": "impl/msg-005-ack-action-repair-r4",
+  "tip": "ad6b85d",
+  "last_date": "2026-08-01",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 1108,
+   "deletions": 38,
+   "sampled_added_lines_already_in_master": 1,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 14,
+   "sampled_removed_lines": 20,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.33,
+    "valuable_unmerged": 0.18,
+    "abandoned_superseded": 0.35,
+    "insufficient_evidence": 0.14
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.2388012707233429,
+    "valuable_unmerged": 0.4296627640724182,
+    "abandoned_superseded": 0.21523363888263702,
+    "insufficient_evidence": 0.11630227416753769
+   }
+  },
+  "disposition": "regression_candidate",
+  "confidence": "medium",
+  "reason": "quarantine/reconstruct cursor functions absent from master; master still fails closed on invalid cursor"
+ },
+ {
+  "branch": "impl/msg-005-closeout-r2",
+  "tip": "1c20303",
+  "last_date": "2026-08-01",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 703,
+   "deletions": 30,
+   "sampled_added_lines_already_in_master": 1,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 12,
+   "sampled_removed_lines": 20,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.15,
+    "valuable_unmerged": 0.1,
+    "abandoned_superseded": 0.63,
+    "insufficient_evidence": 0.12
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.14211905002593994,
+    "valuable_unmerged": 0.4997521638870239,
+    "abandoned_superseded": 0.2620019018650055,
+    "insufficient_evidence": 0.09612684696912766
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "ancestor of ack-action-repair-r4; preserved by tag"
+ },
+ {
+  "branch": "impl/msg-005-restart-reconstruction",
+  "tip": "7001842",
+  "last_date": "2026-07-31",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 482,
+   "deletions": 28,
+   "sampled_added_lines_already_in_master": 1,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 12,
+   "sampled_removed_lines": 20,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.09,
+    "valuable_unmerged": 0.07,
+    "abandoned_superseded": 0.73,
+    "insufficient_evidence": 0.11
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.10809972137212753,
+    "valuable_unmerged": 0.5405148863792419,
+    "abandoned_superseded": 0.2514025568962097,
+    "insufficient_evidence": 0.09998282045125961
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "ancestor of ack-action-repair-r4; preserved by tag"
+ },
+ {
+  "branch": "impl/msg-005-review-fix-r3",
+  "tip": "e2b411d",
+  "last_date": "2026-08-01",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 1067,
+   "deletions": 38,
+   "sampled_added_lines_already_in_master": 1,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 14,
+   "sampled_removed_lines": 20,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.27,
+    "valuable_unmerged": 0.13,
+    "abandoned_superseded": 0.49,
+    "insufficient_evidence": 0.11
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.24922068417072296,
+    "valuable_unmerged": 0.44482487440109253,
+    "abandoned_superseded": 0.21407470107078552,
+    "insufficient_evidence": 0.09187975525856018
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "ancestor of ack-action-repair-r4; preserved by tag"
+ },
+ {
+  "branch": "impl/msg-005-status-repair",
+  "tip": "91f2fc3",
+  "last_date": "2026-07-31",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 685,
+   "deletions": 28,
+   "sampled_added_lines_already_in_master": 1,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 12,
+   "sampled_removed_lines": 20,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.14,
+    "valuable_unmerged": 0.06,
+    "abandoned_superseded": 0.65,
+    "insufficient_evidence": 0.15
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.2856573164463043,
+    "valuable_unmerged": 0.4115886390209198,
+    "abandoned_superseded": 0.2074231058359146,
+    "insufficient_evidence": 0.09533090889453888
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "ancestor of ack-action-repair-r4; preserved by tag"
+ },
+ {
+  "branch": "impl/orch-cli-entrypoints-20260802",
+  "tip": "d7d7083",
+  "last_date": "2026-08-02",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 366,
+   "deletions": 1,
+   "sampled_added_lines_already_in_master": 1,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 1,
+   "sampled_removed_lines": 1,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "insufficient_evidence",
+   "probabilities": {
+    "regression_fix": 0.01,
+    "valuable_unmerged": 0.33,
+    "abandoned_superseded": 0.15,
+    "insufficient_evidence": 0.51
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.027953067794442177,
+    "valuable_unmerged": 0.8404363393783569,
+    "abandoned_superseded": 0.05645199865102768,
+    "insufficient_evidence": 0.07515854388475418
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "tmux/provider entry points removed by the 0.8 headless rewrite"
+ },
+ {
+  "branch": "impl/proc-001-r1",
+  "tip": "6e56fe7",
+  "last_date": "2026-07-28",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 592,
+   "deletions": 0,
+   "sampled_added_lines_already_in_master": 12,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 0,
+   "sampled_removed_lines": 0,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "insufficient_evidence",
+   "probabilities": {
+    "regression_fix": 0.09,
+    "valuable_unmerged": 0.28,
+    "abandoned_superseded": 0.3,
+    "insufficient_evidence": 0.33
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.03723921626806259,
+    "valuable_unmerged": 0.533899188041687,
+    "abandoned_superseded": 0.3047838807106018,
+    "insufficient_evidence": 0.1240776926279068
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "medium",
+  "reason": "preflight exists in master; 12/20 lines"
+ },
+ {
+  "branch": "impl/proc-005",
+  "tip": "0647baf",
+  "last_date": "2026-07-28",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 248,
+   "deletions": 18,
+   "sampled_added_lines_already_in_master": 0,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 11,
+   "sampled_removed_lines": 13,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.06,
+    "valuable_unmerged": 0.34,
+    "abandoned_superseded": 0.3,
+    "insufficient_evidence": 0.3
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.04076004773378372,
+    "valuable_unmerged": 0.7258891463279724,
+    "abandoned_superseded": 0.12229560315608978,
+    "insufficient_evidence": 0.11105521023273468
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "operator docs evolved; 0/20 lines present"
+ },
+ {
+  "branch": "impl/proc-005-interactive-r3",
+  "tip": "74ac98c",
+  "last_date": "2026-07-28",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 446,
+   "deletions": 18,
+   "sampled_added_lines_already_in_master": 0,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 11,
+   "sampled_removed_lines": 13,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.05,
+    "valuable_unmerged": 0.26,
+    "abandoned_superseded": 0.53,
+    "insufficient_evidence": 0.16
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.05616016313433647,
+    "valuable_unmerged": 0.6965869069099426,
+    "abandoned_superseded": 0.14591817557811737,
+    "insufficient_evidence": 0.10133476555347443
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "superset of proc-005 docs"
+ },
+ {
+  "branch": "impl/proc-005-operator-enforcement-r2",
+  "tip": "e29d4ac",
+  "last_date": "2026-08-01",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 205,
+   "deletions": 7,
+   "sampled_added_lines_already_in_master": 0,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 4,
+   "sampled_removed_lines": 7,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.04,
+    "valuable_unmerged": 0.41,
+    "abandoned_superseded": 0.18,
+    "insufficient_evidence": 0.37
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.034681618213653564,
+    "valuable_unmerged": 0.7065613269805908,
+    "abandoned_superseded": 0.1548752784729004,
+    "insufficient_evidence": 0.10388170927762985
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "medium",
+  "reason": "docs/skills evolved"
+ },
+ {
+  "branch": "impl/rel-009-jenkins-post-commit-r2-20260802",
+  "tip": "0eec5c1",
+  "last_date": "2026-08-02",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 606,
+   "deletions": 10,
+   "sampled_added_lines_already_in_master": 1,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 3,
+   "sampled_removed_lines": 8,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "insufficient_evidence",
+   "probabilities": {
+    "regression_fix": 0.0,
+    "valuable_unmerged": 0.37,
+    "abandoned_superseded": 0.22,
+    "insufficient_evidence": 0.41
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.017378777265548706,
+    "valuable_unmerged": 0.8786934018135071,
+    "abandoned_superseded": 0.049552757292985916,
+    "insufficient_evidence": 0.054375119507312775
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "jenkins-local-job present in master"
+ },
+ {
+  "branch": "refactor/phase0-2-checkpoint4-20260824",
+  "tip": "7648418",
+  "last_date": "2026-08-25",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 7657,
+   "deletions": 54729,
+   "sampled_added_lines_already_in_master": 9,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 0,
+   "sampled_removed_lines": 20,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.0,
+    "valuable_unmerged": 0.09,
+    "abandoned_superseded": 0.84,
+    "insufficient_evidence": 0.07
+   }
+  },
+  "snap": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.0016368228243663907,
+    "valuable_unmerged": 0.018339555710554123,
+    "abandoned_superseded": 0.9660051465034485,
+    "insufficient_evidence": 0.014018517918884754
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "high",
+  "reason": "0.8 refactor integrated; master far ahead"
+ },
+ {
+  "branch": "refactor/phases8-9",
+  "tip": "e708825",
+  "last_date": "2026-08-29",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 60,
+   "deletions": 63,
+   "sampled_added_lines_already_in_master": 3,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 10,
+   "sampled_removed_lines": 20,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "insufficient_evidence",
+   "probabilities": {
+    "regression_fix": 0.03,
+    "valuable_unmerged": 0.34,
+    "abandoned_superseded": 0.09,
+    "insufficient_evidence": 0.54
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.03131149709224701,
+    "valuable_unmerged": 0.6527504324913025,
+    "abandoned_superseded": 0.18346521258354187,
+    "insufficient_evidence": 0.13247285783290863
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "medium",
+  "reason": "index/perf and installer work superseded"
+ },
+ {
+  "branch": "review/h3-00",
+  "tip": "1f4a16d",
+  "last_date": "2026-09-18",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 255,
+   "deletions": 1,
+   "sampled_added_lines_already_in_master": 2,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 0,
+   "sampled_removed_lines": 1,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.02,
+    "valuable_unmerged": 0.77,
+    "abandoned_superseded": 0.13,
+    "insufficient_evidence": 0.08
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.00584087148308754,
+    "valuable_unmerged": 0.8436590433120728,
+    "abandoned_superseded": 0.11941428482532501,
+    "insufficient_evidence": 0.03108583204448223
+   }
+  },
+  "disposition": "historical_evidence",
+  "confidence": "high",
+  "reason": "qualification evidence for retired TypeSafe plugin"
+ },
+ {
+  "branch": "review/h3-00-retry2",
+  "tip": "ce6a435",
+  "last_date": "2026-09-18",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 300,
+   "deletions": 1,
+   "sampled_added_lines_already_in_master": 11,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 0,
+   "sampled_removed_lines": 1,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.01,
+    "valuable_unmerged": 0.43,
+    "abandoned_superseded": 0.49,
+    "insufficient_evidence": 0.07
+   }
+  },
+  "snap": {
+   "choice": "abandoned_superseded",
+   "probabilities": {
+    "regression_fix": 0.004927997477352619,
+    "valuable_unmerged": 0.06466555595397949,
+    "abandoned_superseded": 0.8922328352928162,
+    "insufficient_evidence": 0.03817358985543251
+   }
+  },
+  "disposition": "historical_evidence",
+  "confidence": "high",
+  "reason": "qualification evidence; 11/20 lines in master"
+ },
+ {
+  "branch": "terra/jenkins-011-test-migration",
+  "tip": "7485ed6",
+  "last_date": "2026-09-20",
+  "deterministic": {
+   "docs_only": false,
+   "applies_cleanly_to_master": false,
+   "insertions": 55,
+   "deletions": 43,
+   "sampled_added_lines_already_in_master": 10,
+   "sampled_added_lines": 20,
+   "sampled_removed_lines_still_in_master": 4,
+   "sampled_removed_lines": 20,
+   "has_worktree": false
+  },
+  "jev": {
+   "choice": "insufficient_evidence",
+   "probabilities": {
+    "regression_fix": 0.03,
+    "valuable_unmerged": 0.31,
+    "abandoned_superseded": 0.06,
+    "insufficient_evidence": 0.6
+   }
+  },
+  "snap": {
+   "choice": "valuable_unmerged",
+   "probabilities": {
+    "regression_fix": 0.13300615549087524,
+    "valuable_unmerged": 0.48408469557762146,
+    "abandoned_superseded": 0.22357939183712006,
+    "insufficient_evidence": 0.15932971239089966
+   }
+  },
+  "disposition": "abandoned_superseded",
+  "confidence": "medium",
+  "reason": "tests evolved; 13/25 lines present"
+ }
+]

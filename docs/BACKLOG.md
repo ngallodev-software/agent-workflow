@@ -2,7 +2,7 @@
 
 This is the **only unfinished-work register** for Agent-Workflow. Completed implementation plans, phase reports, and handoff documents belong in source-control/release history rather than the active documentation tree. Completed identifiers are intentionally absent from the sections below.
 
-Priorities are ordered within each section. An identifier retained here may also be referenced by a machine release policy or ADR. The accepted architecture and execution sequence for the 0.9 product-surface work is [`SKILL_FIRST_SIMPLIFICATION_PLAN.md`](SKILL_FIRST_SIMPLIFICATION_PLAN.md); this backlog remains the sole status register.
+Priorities are ordered within each section. An identifier retained here may also be referenced by a machine release policy or ADR. Historical architecture plans are preserved under [`docs/history/`](history/) as records, not active direction. This backlog is the sole status register.
 
 ## P0 — Release closeout blockers
 
