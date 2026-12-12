@@ -64,7 +64,7 @@ Implementation repository: `agent-workflow-benchmark`.
 - [x] Add event envelope schema and emission from the runner (schema, tree validation, aggregation in PR #111; runner emission and reproducibility metadata in PR #112)
 - [x] Add token normalization without zero imputation (benchmark PR #111)
 - [x] Add billed vs estimated cost with pricing snapshot (normalization in PR #111)
-- [~] Derive aggregates only from the event tree (measurement aggregates and attribution are event-derived in PR #112; legacy arm/pair usage still derives from phase records)
+- [x] Derive aggregates only from the event tree (measurement aggregates and attribution are event-derived and verified to recompute in PR #112; the legacy arm/pair evidence projection is unchanged)
 - [x] Add attribution reports by stage/agent/skill/integration (benchmark PR #112)
 - [~] Record retry, failed-attempt, coordination, and context-transfer cost (retry and failed-attempt cost derived in PR #112; coordination and context-transfer are contract fields with no harness producer yet)
 - [x] Measure and report instrumentation overhead (benchmark PR #112)
@@ -211,3 +211,5 @@ Not parallelizable without contamination: baseline runs before the measurement c
 - 2026-12-12: retry and failed-attempt cost derived from the event tree, with
   coordination/context-transfer fields added to the contract. Task 2.7 remains
   partial until a harness emits those fields.
+- 2026-12-12: stored measurement reports are verified to recompute from raw
+  events before a run can finish; OpenSpec task 2.5 checked.
