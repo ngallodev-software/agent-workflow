@@ -64,8 +64,8 @@ Implementation repository: `agent-workflow-benchmark`.
 - [x] Add event envelope schema and emission from the runner (schema, tree validation, aggregation in PR #111; runner emission and reproducibility metadata in PR #112)
 - [x] Add token normalization without zero imputation (benchmark PR #111)
 - [x] Add billed vs estimated cost with pricing snapshot (normalization in PR #111)
-- [ ] Derive aggregates only from the event tree
-- [ ] Add attribution reports by stage/agent/skill/integration
+- [~] Derive aggregates only from the event tree (measurement aggregates and attribution are event-derived in PR #112; legacy arm/pair usage still derives from phase records)
+- [x] Add attribution reports by stage/agent/skill/integration (benchmark PR #112)
 - [ ] Record retry, failed-attempt, coordination, and context-transfer cost
 - [ ] Measure and report instrumentation overhead
 - [ ] Add adapter interface (`prepare`, `execute`, `collect_events`)
@@ -181,8 +181,8 @@ Not parallelizable without contamination: baseline runs before the measurement c
 
 ## Next actions (in order)
 
-1. Derive aggregates and attribution reports from the emitted event tree.
-2. Implement the native adapter and offline JEV/SNAP adapters.
+1. Implement the native adapter and offline JEV/SNAP adapters.
+2. Migrate legacy arm/pair metrics to the event tree.
 3. Validate the pilot contract offline.
 4. Run the pilot only after the contract validation passes.
 
@@ -192,3 +192,5 @@ Not parallelizable without contamination: baseline runs before the measurement c
   Stage 2 recorded in progress, OpenSpec measurement change validated.
 - 2026-12-12: runner event emission and reproducibility metadata implemented
   in `agent-workflow-benchmark` (PR #112); OpenSpec tasks 1.2 and 2.2 checked.
+- 2026-12-12: event-tree aggregates and stage/agent/skill/integration
+  attribution added to the same benchmark PR; OpenSpec task 2.6 checked.

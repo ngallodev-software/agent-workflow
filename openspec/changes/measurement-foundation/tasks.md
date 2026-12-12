@@ -14,7 +14,7 @@
 - [ ] 2.3 Normalize provider usage without zero-imputing unavailable categories.
 - [ ] 2.4 Record billed and estimated cost separately with a pricing snapshot.
 - [ ] 2.5 Derive aggregate metrics only from the event tree.
-- [ ] 2.6 Add attribution reports by stage, agent, skill, and integration.
+- [x] 2.6 Add attribution reports by stage, agent, skill, and integration.
 - [ ] 2.7 Record retry, failed-attempt, coordination, and context-transfer cost.
 - [ ] 2.8 Measure and report instrumentation overhead.
 
