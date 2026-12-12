@@ -5,7 +5,7 @@
 - [ ] 1.1 Add versioned `experiment/v1` JSON schema to the benchmark project.
 - [x] 1.2 Add reproducibility metadata collection (source commits, tool versions, model/provider, seeds, execution order).
 - [ ] 1.3 Add experiment identity hashing and a test that changed inputs change the identity.
-- [ ] 1.4 Add the evidence layout and manifest writer under the results repository contract.
+- [x] 1.4 Add the evidence layout and manifest writer under the results repository contract.
 
 ## 2. Event capture and accounting
 

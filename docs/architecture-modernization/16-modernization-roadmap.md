@@ -77,9 +77,9 @@ Implementation repository: `agent-workflow-benchmark`.
 - [ ] Record evaluator class/identity/configuration for every score
 - [ ] Add test rejecting self-evaluation as sole score
 - [ ] Add judge calibration + blinding where a model judge is used
-- [ ] Define and write evidence layout + manifest
+- [x] Define and write evidence layout + manifest (benchmark PR #112)
 - [ ] Add historical-immutability check for BM3–BM6
-- [ ] Add harness-independence test (contract, not private modules)
+- [x] Add harness-independence test (contract, not private modules) (boundary checks in PR #112; the Agent-Workflow lifecycle binding stays confined to `phase_adapters.py`)
 
 ### Stage 3 — Baseline execution
 
@@ -200,3 +200,5 @@ Not parallelizable without contamination: baseline runs before the measurement c
   adapters (`prepare`/`execute`/`collect_events`); OpenSpec task 3.3 checked.
   Task 3.2 remains partial because the Agent-Workflow adapter still imports the
   runtime lifecycle modules instead of a public execution contract.
+- 2026-12-12: evidence layout/manifest writer and harness-independence boundary
+  checks added; OpenSpec task 1.4 checked.
