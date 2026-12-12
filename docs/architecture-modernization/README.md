@@ -47,11 +47,14 @@ benchmark observations are quoted only from the existing results repository.
 | [11-experimental-design.md](11-experimental-design.md) | Hypotheses, endpoints, decision rules, experiment register |
 | [12-baseline-execution-plan.md](12-baseline-execution-plan.md) | Staged pilot execution, budget, verification, rollback |
 | [13-skill-and-integration-assessment.md](13-skill-and-integration-assessment.md) | Preliminary JEV, SNAP, and TypeSafe AI assessment |
+| [16-modernization-roadmap.md](16-modernization-roadmap.md) | Durable master todo, stage status, dependency graph, next actions |
 
 The normative measurement specification is the OpenSpec change
 `openspec/changes/measurement-foundation/` in this repository (validated
-strict). Documents 05 (decision ledger) and 14–18 remain pending: they follow
-baseline measurements and architecture selection rather than precede them.
+strict). The durable master todo is
+[16-modernization-roadmap.md](16-modernization-roadmap.md). Documents 05
+(decision ledger) and 14–15, 17–18 remain pending: they follow baseline
+measurements and architecture selection rather than precede them.
 
 ## Checkpoint 1 report
 
@@ -96,9 +99,10 @@ scope. Details and module mapping are in 04 and 07.
   tests and a CI workflow.
 - **Verified:** the SpecGen shared-contract path was retired in 0.13.0; the
   import produces `native-job/v2` with no SpecGen dependency.
-- **Verified:** there is no `openspec/` directory in the `agent-workflow`
-  repository. OpenSpec is consumed as an upstream source, not hosted here.
-  Where the modernization specifications should live is an open decision.
+- **Verified:** `openspec/` now exists in `agent-workflow` (OpenSpec 1.13.2)
+  and hosts the validated `measurement-foundation` change. OpenSpec remains an
+  upstream specification authority; this repository is also a spec host for
+  the modernization work.
 
 ### 4. Existing benchmark capabilities
 
@@ -112,13 +116,11 @@ scored lower. See 08.
 
 ### 5. Obsolete or conflicting planning material
 
-- Benchmark README badge says Agent-Workflow `>=0.12,<0.13` while its
-  `pyproject.toml` requires `>=0.13,<0.14`.
-- `docs/internal/SKILL_FIRST_SIMPLIFICATION_PLAN.md` is marked "Accepted
-  implementation direction for the 0.9 line" while the repository is 0.13.0.
-- `docs/internal/ARCHITECTURE_SIMPLIFICATION_PLAN.md`,
-  `PHASE6_CAPABILITY_ISOLATION.md`, and `EVIDENCE_BOUNDARY_PHASE1.md` are
-  historical plans without current status markers.
+- Benchmark README compatibility badge was corrected to `>=0.13,<0.14`
+  (benchmark PR #110 merged).
+- Superseded plans were moved from `docs/internal/` to `docs/history/`;
+  `SKILL_FIRST_SIMPLIFICATION_PLAN.md` is retained only as a 0.9-era record.
+- Point-in-time audits now carry explicit historical banners.
 - `docs/BM3_TYPESAFE_JEV_OPTIMIZATION_AUDIT.md` and
   `docs/SEMANTIC_DECISION_AUDIT.md` are point-in-time audits presented in the
   active docs tree.

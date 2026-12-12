@@ -1,9 +1,10 @@
 # 13 — Skill and Integration Assessment (Preliminary)
 
 **Investigation date:** 2026-12-12
-**Status:** Technical assessment only. No live JEV or SNAP inference was run,
-so this document makes no effectiveness claim. Every mechanism is still
-**insufficient evidence** until measured.
+**Status:** Technical assessment plus minimal live verification (one call per
+mechanism) and one batch triage comparison. This document makes no
+effectiveness claim; every mechanism is still **insufficient evidence** until
+measured in a controlled experiment.
 
 ## JEV decision support
 
