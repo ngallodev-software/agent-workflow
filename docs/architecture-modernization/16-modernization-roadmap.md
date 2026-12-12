@@ -182,9 +182,8 @@ Not parallelizable without contamination: baseline runs before the measurement c
 ## Next actions (in order)
 
 1. Define a public Agent-Workflow execution contract for its phase adapter.
-2. Migrate legacy arm/pair metrics to the event tree.
-3. Validate the pilot contract offline.
-4. Run the pilot only after the contract validation passes.
+2. Materialize the pilot corpus and predeclare thresholds.
+3. Run the pilot only after the contract validation passes.
 
 ## Change log
 
@@ -213,3 +212,6 @@ Not parallelizable without contamination: baseline runs before the measurement c
   partial until a harness emits those fields.
 - 2026-12-12: stored measurement reports are verified to recompute from raw
   events before a run can finish; OpenSpec task 2.5 checked.
+- 2026-12-12: offline pilot-contract validation covers experiment identity,
+  study layout, adapter execution, event recording, aggregates/attribution,
+  evaluator independence, report verification and manifest in one flow.
