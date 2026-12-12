@@ -150,6 +150,20 @@ means. With small samples, report effect direction and uncertainty rather than
 significance claims. Thresholds and sample sizes are declared before runs
 (`11-experimental-design.md`). Warm-cache and cold-cache results are separate.
 
+### D11. The Agent-Workflow embedding contract is injected
+
+The benchmark phase adapter depends on a narrow `AgentWorkflowRuntime`
+contract (delegate, observe, terminate, run directory, evidence paths,
+terminal statuses) instead of calling runtime modules directly. One default
+binding imports the current Agent-Workflow modules; every other adapter path is
+tested against a fake runtime. `agent_workflow.public_api` is the stable
+host-facing read contract (message state, run summary, operator provenance),
+while launch and termination are public CLI JSON contracts. Execution-metrics
+evidence is not yet public, so the default binding remains an operator surface.
+A fully public adapter requires Agent-Workflow to publish a supported execution
+and evidence surface; until then the boundary test confines the imports to the
+adapter binding.
+
 ## Alternatives considered
 
 - **New benchmark repository:** rejected. It duplicates an existing harness and

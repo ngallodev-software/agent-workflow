@@ -69,7 +69,7 @@ Implementation repository: `agent-workflow-benchmark`.
 - [~] Record retry, failed-attempt, coordination, and context-transfer cost (retry and failed-attempt cost derived in PR #112; coordination and context-transfer are contract fields with no harness producer yet)
 - [x] Measure and report instrumentation overhead (benchmark PR #112)
 - [x] Add adapter interface (`prepare`, `execute`, `collect_events`) (benchmark PR #112)
-- [~] Add Agent-Workflow adapter without private imports (phase execution is isolated in `benchmarking/phase_adapters.py` in PR #112; it still imports the runtime lifecycle modules rather than a public execution contract)
+- [~] Add Agent-Workflow adapter without private imports (phase execution is behind an injected `AgentWorkflowRuntime` contract in PR #112; the default binding still imports the runtime lifecycle modules until Agent-Workflow publishes a supported execution surface)
 - [x] Add native direct-agent adapter (full native capabilities) (benchmark PR #112)
 - [x] Add JEV adapter (validated builder/executor) (benchmark PR #112)
 - [x] Add SNAP adapter (stdlib client) (benchmark PR #112)
@@ -215,3 +215,6 @@ Not parallelizable without contamination: baseline runs before the measurement c
 - 2026-12-12: offline pilot-contract validation covers experiment identity,
   study layout, adapter execution, event recording, aggregates/attribution,
   evaluator independence, report verification and manifest in one flow.
+- 2026-12-12: the Agent-Workflow phase adapter now depends on an injected
+  runtime contract (D11 in the OpenSpec design); the default binding remains
+  the only module importing the runtime lifecycle API. Task 3.2 stays partial.
