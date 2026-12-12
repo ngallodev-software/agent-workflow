@@ -76,7 +76,7 @@ Implementation repository: `agent-workflow-benchmark`.
 - [x] Add offline tests for JEV/SNAP adapters (benchmark PR #112)
 - [x] Record evaluator class/identity/configuration for every score (benchmark PR #112)
 - [x] Add test rejecting self-evaluation as sole score (benchmark PR #112)
-- [ ] Add judge calibration + blinding where a model judge is used
+- [x] Add judge calibration + blinding where a model judge is used (benchmark PR #112)
 - [x] Define and write evidence layout + manifest (benchmark PR #112)
 - [ ] Add historical-immutability check for BM3–BM6
 - [x] Add harness-independence test (contract, not private modules) (boundary checks in PR #112; the Agent-Workflow lifecycle binding stays confined to `phase_adapters.py`)
@@ -206,3 +206,5 @@ Not parallelizable without contamination: baseline runs before the measurement c
   checks added; OpenSpec tasks 4.1–4.3 checked.
 - 2026-12-12: instrumentation overhead (event-capture time and storage) reported
   separately from task cost; OpenSpec task 2.8 checked.
+- 2026-12-12: deterministic judge blinding with a commitment and calibration
+  evidence with a declared agreement threshold; OpenSpec tasks 4.4–4.5 checked.

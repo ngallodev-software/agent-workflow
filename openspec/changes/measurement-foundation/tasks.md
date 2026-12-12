@@ -33,8 +33,8 @@
 - [x] 4.1 Classify every score as deterministic, rubric, model judge, or human.
 - [x] 4.2 Record evaluator identity and configuration with each score.
 - [x] 4.3 Add a test that rejects a configuration where the mechanism under test is the only evaluator.
-- [ ] 4.4 Calibrate any model judge against known examples and store the calibration evidence.
-- [ ] 4.5 Blind the judge to arm identity where practical.
+- [x] 4.4 Calibrate any model judge against known examples and store the calibration evidence.
+- [x] 4.5 Blind the judge to arm identity where practical.
 
 ## 5. Corpus and pilot
 
