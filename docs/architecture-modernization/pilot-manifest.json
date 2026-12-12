@@ -60,7 +60,7 @@
         "policy": "discard-pair-and-retry-fresh",
         "observe": ["recovery_success", "duplicate_execution", "state_integrity"]
       },
-      "status": "hook-pending"
+      "status": "driver-ready"
     },
     {
       "pilot_id": "P5",

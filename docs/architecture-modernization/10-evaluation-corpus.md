@@ -83,8 +83,8 @@ Configuration decisions:
 Materialized sources, digests and the interruption protocol are recorded in
 [`pilot-manifest.json`](pilot-manifest.json). P1–P3 are exported through the
 benchmark suite-export path; P5 uses the existing `codebase-memory-cli` target
-manifest; P6 is the authored OpenSpec fixture. P4 needs a small interruption
-hook in the pilot driver before it can run.
+manifest; P6 is the authored OpenSpec fixture. P4's interruption/resume driver
+is implemented; a live recovery run remains.
 
 ## Task entry schema
 
