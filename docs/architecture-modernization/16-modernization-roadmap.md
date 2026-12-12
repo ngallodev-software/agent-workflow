@@ -68,12 +68,12 @@ Implementation repository: `agent-workflow-benchmark`.
 - [x] Add attribution reports by stage/agent/skill/integration (benchmark PR #112)
 - [ ] Record retry, failed-attempt, coordination, and context-transfer cost
 - [ ] Measure and report instrumentation overhead
-- [ ] Add adapter interface (`prepare`, `execute`, `collect_events`)
+- [x] Add adapter interface (`prepare`, `execute`, `collect_events`) (benchmark PR #112)
 - [ ] Add Agent-Workflow adapter without private imports
 - [ ] Add native direct-agent adapter (full native capabilities)
-- [ ] Add JEV adapter (validated builder/executor)
-- [ ] Add SNAP adapter (stdlib client)
-- [ ] Add offline tests for JEV/SNAP adapters
+- [x] Add JEV adapter (validated builder/executor) (benchmark PR #112)
+- [x] Add SNAP adapter (stdlib client) (benchmark PR #112)
+- [x] Add offline tests for JEV/SNAP adapters (benchmark PR #112)
 - [ ] Record evaluator class/identity/configuration for every score
 - [ ] Add test rejecting self-evaluation as sole score
 - [ ] Add judge calibration + blinding where a model judge is used
@@ -181,7 +181,7 @@ Not parallelizable without contamination: baseline runs before the measurement c
 
 ## Next actions (in order)
 
-1. Implement the native adapter and offline JEV/SNAP adapters.
+1. Implement the native and Agent-Workflow phase adapters.
 2. Migrate legacy arm/pair metrics to the event tree.
 3. Validate the pilot contract offline.
 4. Run the pilot only after the contract validation passes.
@@ -194,3 +194,6 @@ Not parallelizable without contamination: baseline runs before the measurement c
   in `agent-workflow-benchmark` (PR #112); OpenSpec tasks 1.2 and 2.2 checked.
 - 2026-12-12: event-tree aggregates and stage/agent/skill/integration
   attribution added to the same benchmark PR; OpenSpec task 2.6 checked.
+- 2026-12-12: adapter interface plus JEV/SNAP adapters and offline tests added
+  to the same benchmark PR; OpenSpec tasks 3.1, 3.4–3.7 checked. Native and
+  Agent-Workflow phase adapters remain.
