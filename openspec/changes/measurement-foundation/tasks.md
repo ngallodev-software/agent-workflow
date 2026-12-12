@@ -3,14 +3,14 @@
 ## 1. Experiment contract
 
 - [ ] 1.1 Add versioned `experiment/v1` JSON schema to the benchmark project.
-- [ ] 1.2 Add reproducibility metadata collection (source commits, tool versions, model/provider, seeds, execution order).
+- [x] 1.2 Add reproducibility metadata collection (source commits, tool versions, model/provider, seeds, execution order).
 - [ ] 1.3 Add experiment identity hashing and a test that changed inputs change the identity.
 - [ ] 1.4 Add the evidence layout and manifest writer under the results repository contract.
 
 ## 2. Event capture and accounting
 
 - [ ] 2.1 Add the event envelope schema with parent-child links.
-- [ ] 2.2 Emit run/task/agent/model-call/tool-call/state/retry/checkpoint/artifact/evaluation events from the benchmark runner.
+- [x] 2.2 Emit run/task/agent/model-call/tool-call/state/retry/checkpoint/artifact/evaluation events from the benchmark runner.
 - [ ] 2.3 Normalize provider usage without zero-imputing unavailable categories.
 - [ ] 2.4 Record billed and estimated cost separately with a pricing snapshot.
 - [ ] 2.5 Derive aggregate metrics only from the event tree.

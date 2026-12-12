@@ -60,8 +60,8 @@ Implementation repository: `agent-workflow-benchmark`.
 - [~] Define event envelope and attribution model (docs 09/design)
 - [x] Add `experiment/v1` JSON schema to the benchmark project (benchmark PR #111)
 - [x] Add canonical experiment identity hashing + mutation tests (benchmark PR #111)
-- [ ] Add reproducibility metadata collection
-- [~] Add event envelope schema and emission from the runner (schema, tree validation, aggregation in PR #111; runner emission pending)
+- [x] Add reproducibility metadata collection (benchmark PR #112)
+- [x] Add event envelope schema and emission from the runner (schema, tree validation, aggregation in PR #111; runner emission and reproducibility metadata in PR #112)
 - [x] Add token normalization without zero imputation (benchmark PR #111)
 - [x] Add billed vs estimated cost with pricing snapshot (normalization in PR #111)
 - [ ] Derive aggregates only from the event tree
@@ -181,12 +181,14 @@ Not parallelizable without contamination: baseline runs before the measurement c
 
 ## Next actions (in order)
 
-1. Wire event emission into the benchmark runner and record reproducibility metadata.
+1. Derive aggregates and attribution reports from the emitted event tree.
 2. Implement the native adapter and offline JEV/SNAP adapters.
-4. Validate the pilot contract offline.
-5. Run the pilot only after the contract validation passes.
+3. Validate the pilot contract offline.
+4. Run the pilot only after the contract validation passes.
 
 ## Change log
 
 - 2026-12-12: created from the session plan; Stages 0–1 recorded complete,
   Stage 2 recorded in progress, OpenSpec measurement change validated.
+- 2026-12-12: runner event emission and reproducibility metadata implemented
+  in `agent-workflow-benchmark` (PR #112); OpenSpec tasks 1.2 and 2.2 checked.
