@@ -6,7 +6,7 @@ what is blocked, and which gate is required. It is not a substitute for
 `docs/BACKLOG.md` for product work or for the OpenSpec change for normative
 measurement requirements.
 
-**Last updated:** 2026-12-12.
+**Last updated:** 2026-12-13.
 
 ## Status legend
 
@@ -83,16 +83,19 @@ Implementation repository: `agent-workflow-benchmark`.
 
 ### Stage 3 — Baseline execution
 
-- [!] Materialize pilot tasks P1–P6 (`10-evaluation-corpus.md`)
-- [!] Freeze fixtures and record digests
-- [!] Predeclare thresholds/repetitions from pilot variance
-- [!] Execute EXP-001 (NATIVE vs AW-CURRENT, P1–P3)
-- [!] Execute EXP-003 (durable/recovery, P4)
+- [x] Materialize pilot tasks P1–P6 (`10-evaluation-corpus.md`)
+- [x] Freeze fixtures and record digests (`pilot-manifest.json`)
+- [~] Predeclare thresholds/repetitions from pilot variance (paired SD ≈ 4.0 observed; confirmatory thresholds not frozen)
+- [~] Execute the six-task pilot (P1–P6, three paired repetitions, `control_raw` vs `workflow_full`): 18 sealed pairs, 0 eligible, no composite or winner
+- [!] Execute EXP-001 (NATIVE vs AW-CURRENT, P1–P3) at decision grade
+- [!] Execute EXP-003 (durable/recovery, P4) at decision grade
 - [!] Execute EXP-004/005 (JEV and SNAP arms, P2/P5/P6)
-- [!] Recompute report from raw evidence
+- [~] Recompute report from raw evidence (pilot report verified; confirmatory recompute pending)
 - [!] Gate D review of baseline results
 
-Blocked on: Stage 2 implementation and an execution window.
+Pilot report: `agent-workflow-benchmark-results/mdf-1-pilot-20261213`.
+Decision-grade baseline remains blocked on sealed visual capture, human review,
+and an execution window.
 
 ### Stage 4 — Controlled ablations
 
@@ -145,7 +148,7 @@ Blocked on: Stage 5.
 | 0 | Clean repository/Git baseline | Done except owner-held worktrees/stashes | A |
 | 1 | One documentation and specification authority | Mostly done; link repair pending | E |
 | 2 | Implement and validate measurement | In progress | C/E |
-| 3 | Establish baseline | Blocked | D |
+| 3 | Establish baseline | Pilot complete (0 eligible pairs); decision-grade baseline blocked | D |
 | 4 | Controlled ablations | Blocked | D |
 | 5 | Consolidate architecture | Blocked | D/E |
 | 6 | Cleanup and compatibility | Partially done | E |
@@ -182,8 +185,9 @@ Not parallelizable without contamination: baseline runs before the measurement c
 ## Next actions (in order)
 
 1. Define a public Agent-Workflow execution contract for its phase adapter.
-2. Materialize the pilot corpus and predeclare thresholds.
-3. Run the pilot only after the contract validation passes.
+2. Add sealed visual capture and human review, and fix the visual-check gaps before a decision-grade run.
+3. Predeclare confirmatory thresholds and repetitions from the pilot variance.
+4. Merge PR #92 and benchmark PR #113 when reviewed.
 
 ## Change log
 
@@ -239,3 +243,12 @@ Not parallelizable without contamination: baseline runs before the measurement c
   one repetition to start, pre-approved budget, semantic arms on P2/P5/P6,
   publish results even if inconclusive, security task deferred). The P6
   OpenSpec fixture is authored and strictly validated.
+- 2026-12-13: the six-task pilot completed three paired repetitions per task
+  (18 sealed pairs). All pairs are ineligible for a composite (no sealed visual
+  capture, no human review). Mean paired machine-score delta (workflow − control)
+  is −0.39 (SD 3.99); the workflow arm averaged +41.2 s wall time and +125,462
+  provider tokens per pair. P4 recovery was verified in both interruption
+  repetitions with no duplicate or rewritten pair records. The post-hoc visual
+  review (not sealed) found P2/P4 workflow UI page errors, three control-server
+  `Decimal` crashes, and an unverified visual runtime. Report:
+  `agent-workflow-benchmark-results/mdf-1-pilot-20261213`.
