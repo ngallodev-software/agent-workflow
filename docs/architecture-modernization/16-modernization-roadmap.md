@@ -218,6 +218,11 @@ Not parallelizable without contamination: baseline runs before the measurement c
 - 2026-12-12: the Agent-Workflow phase adapter now depends on an injected
   runtime contract (D11 in the OpenSpec design); the default binding remains
   the only module importing the runtime lifecycle API. Task 3.2 stays partial.
+- 2026-12-12: all six pilot tasks executed as single-pair smokes (P1–P3,
+  P4 recovery, P5 cbm workspace fix, P6 OpenSpec fixture). Every arm completed;
+  P4 resumed after SIGKILL with no rewritten pair records; both P5 arms and both
+  P6 arms passed their visible suites. Runs are execution-only, unsealed and
+  unscored, so they are not pilot results.
 - 2026-12-12: first live P1 smoke (`priority-picker-fast-v1`, codex/gpt-6-luna,
   one pair, execution only) completed and its measurement log validated
   (31 events, 642,230 provider-reported tokens, instrumentation 0.11 s /

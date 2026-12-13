@@ -1,84 +1,114 @@
 {
-  "schema": "agent-workflow/modernization-pilot-manifest/v1",
-  "created_at": "2026-12-12",
-  "corpus": "docs/architecture-modernization/10-evaluation-corpus.md",
-  "executor": {
-    "provider": "openai",
-    "executor": "codex-cli",
-    "model": "gpt-6-luna",
-    "effort": "high"
-  },
-  "repetitions": 1,
-  "decision_repetitions": 3,
   "budget": {
-    "policy": "owner-pre-approved",
-    "per_stage_cap": null
+    "per_stage_cap": null,
+    "policy": "owner-pre-approved"
   },
-  "publication": {
-    "publish_inconclusive": true,
-    "surfaces": ["github-repository-pages", "portfolio-site"]
-  },
+  "corpus": "docs/architecture-modernization/10-evaluation-corpus.md",
+  "created_at": "2026-12-12",
+  "decision_repetitions": 3,
   "digest_method": {
     "builtin_suite": "agent-workflow benchmark suite-export, then tree SHA-256 over the materialized suite",
     "fixture": "tree SHA-256 over the fixture tree",
     "target_manifest": "file SHA-256"
   },
+  "executor": {
+    "effort": "high",
+    "executor": "codex-cli",
+    "model": "gpt-6-luna",
+    "provider": "openai"
+  },
+  "note": "Smoke runs are single-pair, execution-only and not sealed or scored; they are not pilot results.",
+  "publication": {
+    "publish_inconclusive": true,
+    "surfaces": [
+      "github-repository-pages",
+      "portfolio-site"
+    ]
+  },
+  "repetitions": 1,
+  "schema": "agent-workflow/modernization-pilot-manifest/v1",
   "tasks": [
     {
-      "pilot_id": "P1",
-      "class": [1, 15],
-      "source_kind": "builtin-suite",
-      "source": "priority-picker-fast-v1",
+      "class": [
+        1,
+        15
+      ],
       "materialized_sha256": "a5e1f196fbe7fc0c09e977544c57a53e6c096ef7db080d507967bdf757437a6f",
-      "status": "materialized"
+      "pilot_id": "P1",
+      "smoke_run": "p1-smoke-20261212",
+      "source": "priority-picker-fast-v1",
+      "source_kind": "builtin-suite",
+      "status": "executed"
     },
     {
+      "class": [
+        2,
+        14
+      ],
+      "materialized_sha256": "659a34f3f1e0aa2b3896a93924ccd206a4d8d308c6029171a4fc39df169a23bd",
       "pilot_id": "P2",
-      "class": [2, 14],
-      "source_kind": "builtin-suite",
+      "smoke_run": "p2-smoke-20261212",
       "source": "priority-picker-v2",
-      "materialized_sha256": "659a34f3f1e0aa2b3896a93924ccd206a4d8d308c6029171a4fc39df169a23bd",
-      "status": "materialized"
+      "source_kind": "builtin-suite",
+      "status": "executed"
     },
     {
-      "pilot_id": "P3",
-      "class": [3],
-      "source_kind": "builtin-suite",
-      "source": "priority-picker-v3",
+      "class": [
+        3
+      ],
       "materialized_sha256": "3a0f592f2d76f9fa648b287f365d04493583c784f9f9ef0ff201e473af8cbb10",
-      "status": "materialized"
+      "pilot_id": "P3",
+      "smoke_run": "p3-smoke-20261212",
+      "source": "priority-picker-v3",
+      "source_kind": "builtin-suite",
+      "status": "executed"
     },
     {
-      "pilot_id": "P4",
-      "class": [10],
-      "source_kind": "interruption",
-      "source": "priority-picker-v2",
-      "materialized_sha256": "659a34f3f1e0aa2b3896a93924ccd206a4d8d308c6029171a4fc39df169a23bd",
+      "class": [
+        10
+      ],
       "interruption": {
-        "trigger": "after first terminal phase record",
         "action": "kill the benchmark process, then resume the same run",
+        "observe": [
+          "recovery_success",
+          "duplicate_execution",
+          "state_integrity"
+        ],
         "policy": "discard-pair-and-retry-fresh",
-        "observe": ["recovery_success", "duplicate_execution", "state_integrity"]
+        "trigger": "after first terminal phase record"
       },
-      "status": "driver-ready"
+      "materialized_sha256": "659a34f3f1e0aa2b3896a93924ccd206a4d8d308c6029171a4fc39df169a23bd",
+      "pilot_id": "P4",
+      "smoke_run": "p4b-smoke-20261212",
+      "source": "priority-picker-v2",
+      "source_kind": "interruption",
+      "status": "recovery-verified"
     },
     {
+      "class": [
+        12
+      ],
       "pilot_id": "P5",
-      "class": [12],
-      "source_kind": "external-target",
+      "smoke_run": "p5-smoke-20261212",
       "source": "codebase-memory-cli",
+      "source_kind": "external-target",
+      "status": "executed",
+      "suite_sha256": "20a08a48616b7e49d6348cac686a9e6532dcae472a6669e5963c8602d363cdad",
       "target_manifest": "codebase-memory-cli-v20260906",
-      "target_manifest_sha256": "9ba7651ff922a85f53fafa305433a7cf6f74f625fce93c86988f15442baed147",
-      "status": "target-manifest-present"
+      "target_manifest_sha256": "9ba7651ff922a85f53fafa305433a7cf6f74f625fce93c86988f15442baed147"
     },
     {
-      "pilot_id": "P6",
-      "class": [7, 8],
-      "source_kind": "openspec-fixture",
-      "source": "p6-openspec",
       "change": "add-stable-ranking",
+      "class": [
+        7,
+        8
+      ],
       "fixture_sha256": "d395d57df3e8ed55a81a00c9f69a765f59e3f3ebfa193aece3fef82dcf3ae813",
-      "status": "authored-and-validated"
+      "pilot_id": "P6",
+      "smoke_run": "p6-smoke-20261212",
+      "source": "p6-openspec",
+      "source_kind": "openspec-fixture",
+      "status": "executed"
     }
   ]
 }
