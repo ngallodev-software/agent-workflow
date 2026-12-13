@@ -27,6 +27,33 @@
   },
   "repetitions": 1,
   "schema": "agent-workflow/modernization-pilot-manifest/v1",
+  "smoke_machine_scores": {
+    "P1": {
+      "control_raw": 81.0,
+      "workflow_full": 81.0
+    },
+    "P2": {
+      "control_raw": 77.0,
+      "workflow_full": 80.0
+    },
+    "P3": {
+      "control_raw": 80.0,
+      "workflow_full": 80.0
+    },
+    "P4": {
+      "control_raw": 79.0,
+      "workflow_full": 78.0
+    },
+    "P5": {
+      "control_raw": 98.0,
+      "workflow_full": 98.0
+    },
+    "P6": {
+      "control_raw": 96.0,
+      "workflow_full": 96.0
+    },
+    "note": "Single-pair machine scores, execution-only runs; no visual capture or human review, so no composite score is eligible. Not pilot results."
+  },
   "tasks": [
     {
       "class": [
@@ -89,7 +116,7 @@
         12
       ],
       "pilot_id": "P5",
-      "smoke_run": "p5-smoke-20261212",
+      "smoke_run": "p5b-smoke-20261213",
       "source": "codebase-memory-cli",
       "source_kind": "external-target",
       "status": "executed",

@@ -221,8 +221,14 @@ Not parallelizable without contamination: baseline runs before the measurement c
 - 2026-12-12: all six pilot tasks executed as single-pair smokes (P1–P3,
   P4 recovery, P5 cbm workspace fix, P6 OpenSpec fixture). Every arm completed;
   P4 resumed after SIGKILL with no rewritten pair records; both P5 arms and both
-  P6 arms passed their visible suites. Runs are execution-only, unsealed and
-  unscored, so they are not pilot results.
+  P6 arms passed their visible suites.
+- 2026-12-13: the six smokes were sealed, machine-scored, consolidated and
+  reported. Machine scores (control / workflow): P1 81/81, P2 77/80, P3 80/80,
+  P4 79/78, P5 98/98, P6 96/96. No pair is composite-eligible without visual
+  capture and human review, so these remain descriptive, not pilot results. P5
+  was re-run after an evaluator bug was found; the first P5 score is invalid.
+  The pair-state layout mismatch blocking consolidation is fixed in benchmark
+  PR #113.
 - 2026-12-12: first live P1 smoke (`priority-picker-fast-v1`, codex/gpt-6-luna,
   one pair, execution only) completed and its measurement log validated
   (31 events, 642,230 provider-reported tokens, instrumentation 0.11 s /
