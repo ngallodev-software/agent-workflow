@@ -252,3 +252,7 @@ Not parallelizable without contamination: baseline runs before the measurement c
   review (not sealed) found P2/P4 workflow UI page errors, three control-server
   `Decimal` crashes, and an unverified visual runtime. Report:
   `agent-workflow-benchmark-results/mdf-1-pilot-20261213`.
+- 2026-12-14: the MDF-1 pilot report merged as results PR #12. Benchmark
+  follow-up PRs opened: #114 executed-source provenance, #115 visual
+  eligibility/check, #116 page-error diagnostics, #117 visual/DOM follow-ups;
+  #113 pair-state layout merged.

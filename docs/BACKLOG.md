@@ -64,7 +64,9 @@ This corpus should also be usable as reusable prompt-pack/corpus-body benchmark 
 
 ## P1 — Measurement foundation follow-ups (MDF-1)
 
-The MDF-1 pilot (2026-12-13) ran 18 sealed pairs and proved the measurement path, but 0 pairs were eligible and no treatment effect was established. Report: `agent-workflow-benchmark-results/mdf-1-pilot-20261213` (results PR #12). These are proposed follow-ups from that evidence; existing entries remain authoritative.
+The MDF-1 pilot (2026-12-13) ran 18 sealed pairs and proved the measurement path, but 0 pairs were eligible and no treatment effect was established. Report: `agent-workflow-benchmark-results/mdf-1-pilot-20261213` (results PR #12, merged 2026-12-14). These are proposed follow-ups from that evidence; existing entries remain authoritative.
+
+**Status (2026-12-14):** pair-state layout #113 merged; provenance #114 merged; visual eligibility #115 in review; page-error diagnostics #116 merged with follow-ups #117 in review; results #12 merged; BKL-012 in progress; MDF-004 and ARCH-001/002 not started.
 
 ### MDF-001 — Make visual-capture eligibility and the visual check precise
 
