@@ -62,6 +62,55 @@ This corpus should also be usable as reusable prompt-pack/corpus-body benchmark 
 **Done when:** current versioned benchmark assets cover the six task classes (or a documented non-redundant subset), each task has frozen canonical input and deterministic/public evaluation where feasible, human reviewability/friction is recorded separately from quality, treatment leakage is prevented, and repeated real-executor runs can be consolidated under the existing comparative operating policy.
 
 
+## P1 — Measurement foundation follow-ups (MDF-1)
+
+The MDF-1 pilot (2026-12-13) ran 18 sealed pairs and proved the measurement path, but 0 pairs were eligible and no treatment effect was established. Report: `agent-workflow-benchmark-results/mdf-1-pilot-20261213` (results PR #12). These are proposed follow-ups from that evidence; existing entries remain authoritative.
+
+### MDF-001 — Make visual-capture eligibility and the visual check precise
+
+Every MDF-1 pair was ineligible because `visual_capture` is a required guardrail, including P5/P6 where the UI is not the deliverable, and `ui.live-app` failed in all 22 post-hoc captures (mostly a benign 404 console error). Define when visual capture is required for eligibility, fix the check so a benign 404 is distinguishable from a page error, and record sealed visual capture in the run rather than relying on post-hoc review.
+
+**Done when:** a benchmark without a visual deliverable can be eligible under a documented policy, a page error is distinguishable from a benign 404, and sealed visual evidence is present for benchmarks that require it.
+
+### MDF-002 — Root-cause the P2/P4 workflow UI page error
+
+In P2 r2/r3 and P4 r2/r3 the workflow arm threw `Cannot read properties of null (reading 'addEventListener')` and rendered zero backlog items; comparable control captures rendered six items. The same error appears in two control captures. The sealed machine score cannot see it because the visual dimension is zero when capture is missing.
+
+**Done when:** the served revision and root cause are identified, the fix or treatment-quality finding is recorded, and the visual check would catch a recurrence.
+
+### MDF-003 — Record the exact executed source revision and executor version
+
+All MDF-1 runs record `agent-workflow-benchmark` at `c9a3f55` even though the sealed evidence contains later measurement-foundation work, and the executor version is `runtime-detected`. A `PYTHONPATH` override can change the executed code without changing the recorded revision.
+
+**Done when:** reproducibility metadata records the executed working-tree revision and dirty state (or a content digest) plus the resolved executor version.
+
+### MDF-004 — Predeclare the confirmatory design from pilot variance
+
+The observed paired SD is ≈4.0 machine points; an indicative paired calculation needs ≈6 repetitions per task for a 5-point effect and ≈14 for 3 points. Fix the target effect, quality floor, repetitions and task set before the next comparative run.
+
+**Done when:** a frozen confirmatory plan with a power rationale exists and no threshold is chosen after seeing the result.
+
+### BKL-012 — Expand the comparative corpus across task classes
+
+Four of the six MDF-1 tasks are priority-picker variants, and P1/P3/P5/P6 are near ceiling (P5 is 98/98 in every arm run). Extend the frozen corpus from existing assets and prior art rather than more variants of one app: small implementation, multi-file change, recovery/interruption, long-context retrieval, tool failure, ambiguous request, strict-specification/OpenSpec, and security boundary. Re-author the historical agent-job six-task suite (BKL-011) as one source.
+
+**Done when:** a frozen task matrix covers the mechanism classes with at least one discriminating task per class, contamination controls, deterministic oracles where feasible, and a recorded human-review surface.
+
+### ARCH-001 — Prompt-pack inventory and one-mechanism ablation
+
+Twelve prompt packs are unproven and the workflow arm used ≈15% more provider tokens per pair. Inventory each pack's consumers and overlap, then run a one-mechanism-at-a-time ablation once MDF-001/MDF-004 allow eligible pairs.
+
+**Done when:** each pack has a measured or documented disposition (RETAIN / SIMPLIFY / REMOVE) with its evidence.
+
+### ARCH-002 — Confirm and simplify the SQLite projection to optional, rebuild-only
+
+The SQLite projection is intended as a rebuildable read-only convenience, not a second authority or a deployment requirement.
+
+**Done when:** Agent-Workflow runs with the projection disabled, rebuilds it from durable state, and documents it as optional.
+
+The remaining Gate-B hypotheses (persistent messaging/steering, multi-agent/orchestration machinery, TypeSafe routing shadow, JEV and SNAP skills) stay INVESTIGATE until ablations can be eligible. Do not remove a mechanism on the strength of the MDF-1 pilot alone.
+
+
 ## P1 — Public integration contracts
 
 ### EXT-HOST-002 — Record authorized external Worker exit without fabricating process evidence
