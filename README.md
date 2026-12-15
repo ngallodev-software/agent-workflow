@@ -235,7 +235,7 @@ See [docs/TESTING.md](docs/TESTING.md).
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
-- [0.9 skill-first simplification plan](docs/internal/SKILL_FIRST_SIMPLIFICATION_PLAN.md)
+- [Historical 0.9 skill-first simplification plan](docs/history/SKILL_FIRST_SIMPLIFICATION_PLAN.md)
 - [Installation](docs/INSTALLATION.md)
 - [Operations and recovery](docs/OPERATIONS.md)
 - [Testing strategy](docs/TESTING.md)
@@ -243,7 +243,7 @@ See [docs/TESTING.md](docs/TESTING.md).
 - [OpenSpec integration](docs/OPENSPEC_INTEGRATION.md)
 - [Comparative benchmarks](docs/BENCHMARKS.md)
 - [BM3 TypeSafe/Jev optimization audit](docs/BM3_TYPESAFE_JEV_OPTIMIZATION_AUDIT.md)
-- [Benchmark plugin migration](BENCHMARK_PLUGIN_MIGRATION.md)
+- [Benchmark plugin migration (historical)](docs/history/BENCHMARK_PLUGIN_MIGRATION.md)
 - [MCP server](docs/MCP_SERVER.md)
 - [Plugin API](docs/PLUGIN_API.md)
 - [Backlog](docs/BACKLOG.md)
