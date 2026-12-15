@@ -7,8 +7,12 @@ Agent-Workflow has a large architecture and only single-pair development benchma
 ## What Changes
 
 - Define one stable experimental contract for tasks, environments, configurations, observable events, accounting, evaluation, and evidence artifacts.
-- Require token/cost accounting that distinguishes measured values from unavailable ones.
-- Require attribution of cost to stages, agents, skills, and integrations.
+- Require token/cost accounting that distinguishes measured, derived, and unavailable values; keeps provider-reported and derived totals separate; models inclusive, exclusive, and unknown token-category relationships and cache reads and writes; and never labels a partial sum billed or complete.
+- Require attribution of cost to stages, agents, skills, and integrations, with each quantity labeled observed, derived, estimated, or unavailable.
+- Separate configuration, experiment, and run identity.
+- Record requested and resolved model identity for semantic mechanisms, report agreement without inferring accuracy or savings, and verify external service terms before transmitting private context.
+- Keep a mechanism register (mechanism, guarantee, cost, native alternative, experiment, disposition).
+- Keep published evidence free of absolute local paths and private operational inventory.
 - Include a genuine native-agent baseline and skill-assisted native arms.
 - Add JEV and SNAP as independent experimental arms in the existing benchmark project.
 - Require evaluator independence: a mechanism must not be the sole judge of its own value.

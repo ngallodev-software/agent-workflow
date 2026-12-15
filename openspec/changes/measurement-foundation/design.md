@@ -61,7 +61,19 @@ hand-entered.
 
 ### D3. Accounting rules
 
-- Absent token categories are `unavailable`, never `0`.
+- Absent token categories are `unavailable`, never `0`. A measured `0` stays `0`.
+- Token counts are nonnegative integers; NaN, infinities, fractions, negatives
+  and booleans are rejected.
+- Category relationships are explicit per provider and model: whether cached
+  input is included in input, whether reasoning is included in output, whether
+  cache reads and writes are separate, or `unknown`. Nothing is added to a
+  total across an `unknown` relationship.
+- Provider-reported totals and locally derived totals are separate fields with
+  a recorded method. A derived total names the categories it summed and the
+  ones missing. A partial sum is labeled partial; it is never labeled billed,
+  total or complete. If the provider total and the derived total disagree, the
+  report shows both.
+- Token counts and money are separate representations.
 - Billed cost and estimated cost are distinct fields.
 - Every estimate records the pricing snapshot (source, date, model ID).
 - Cached and reasoning tokens are recorded when exposed.
@@ -73,8 +85,16 @@ hand-entered.
 ### D4. Attribution
 
 The report aggregates the event tree by stage, agent, skill, and integration.
-A skill arm attributes: skill instruction tokens, invocation request/response,
-and interpretation cost. Coordination cost is the sum of non-productive
+Every attributed quantity carries a basis: `observed`, `derived`, `estimated`
+or `unavailable`. A skill arm separates the invocation request/response, which
+is usually observable as its own call, from skill instruction tokens and
+interpretation cost, which usually are not: instructions travel inside a model
+call that reports a single usage figure, and interpretation is part of the
+agent's normal reasoning. Those two are recorded as `unavailable`, or as
+`estimated` with the method named (for example a tokenizer count of the
+instruction text), and are not shown with more precision than that method
+supports. A token is counted in one place only; a skill's share is a view of
+the call's tokens, not an addition to them. Coordination cost is the sum of non-productive
 messages, repeated discovery, and waiting. A recovery mechanism is reported
 separately in successful and interrupted runs so its expected value is visible.
 
@@ -164,6 +184,57 @@ A fully public adapter requires Agent-Workflow to publish a supported execution
 and evidence surface; until then the boundary test confines the imports to the
 adapter binding.
 
+### D12. Identity composition (open decision)
+
+The review of the first benchmark implementation increment
+(`agent-workflow-benchmark` PR #111) found that hashing the entire contract
+includes `created_at` and evidence paths, which can prevent cross-machine
+reproducibility. That PR did not make a decision. This design records the
+structure and leaves the field assignment open:
+
+- **Configuration identity:** what is being compared (harness, model, provider,
+  capabilities, skills, orchestration, context and recovery settings,
+  evaluation setup).
+- **Experiment identity:** configuration identity plus task identity and
+  repetition index (one task x one configuration x one repetition).
+- **Run identity:** one execution by a harness, which may include a start
+  timestamp, host class and storage location as provenance.
+
+Open decision, to be settled with the benchmark repository before `experiment/v1`
+is stabilized: whether `created_at`, `evidence.raw_path`, `evidence.index_path`
+and other execution-local fields belong in any hash. Default position until
+decided: they are excluded from configuration and experiment identity and
+recorded as run provenance; the benchmark increment's current behavior
+(whole-contract hash) is acknowledged as diverging from this and is not
+treated as the stable contract. Separately, digests and source identities need
+format validation, and fields that are not applicable are declared as such
+rather than omitted.
+
+### D13. Public/private evidence boundary
+
+Studies and documents published in a public repository use the placeholder
+`<workspace>/` for local roots and contain no hostnames, addresses, account
+names, or credential locations. Detailed operational evidence (full paths,
+per-worktree inventory, raw provider payloads) is kept in private storage and
+referenced by manifest digest, not by location. This follows the convention
+used by `agent-workflow-benchmark` PR #108.
+
+### D14. Mechanism register
+
+A table with one row per mechanism: mechanism, guarantee, cost, native
+alternative, experiment, disposition. It lives in
+`docs/architecture-modernization/mechanism-register.md`. Rows start as
+`investigate`; a row changes only when an experiment result is cited.
+
+### D15. Reuse and ordering
+
+No parallel orchestration framework is built. Existing benchmark and
+`inspect-ai`-based evidence and scaffolding are reused where they fit. Sequence:
+first a small reproducible native versus current-runtime comparison on the
+pilot corpus with the existing capture; only then expand instrumentation
+(per-stage attribution, mechanism arms). The evaluator remains independent of
+every mechanism under test.
+
 ## Alternatives considered
 
 - **New benchmark repository:** rejected. It duplicates an existing harness and
@@ -195,6 +266,10 @@ adapter binding.
 6. Only then expand the corpus.
 
 ## Open questions
+
+- Which fields enter configuration, experiment and run identity (D12)?
+- Which providers document the inclusion relationships between cached input,
+  input, reasoning and output tokens, and where is that documented?
 
 - Which existing benchmark module is the smallest host for the contract?
 - Can the native adapter use the same sealed evidence path without importing
