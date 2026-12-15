@@ -103,7 +103,7 @@ optional, historical, or advisory.
 | typesafe-ai-implementation-skill | No | Skill/playbook |
 | codebase-memory-cli | No (explicitly optional) | Operator tool; must not be a package prerequisite (`docs/references/WORKTREE_PREFLIGHT.md`) |
 | herdr | No | Independent terminal multiplexer/optional host |
-| agent-workflow-lab-notebook | No | Historical record |
+| private-lab-notebook | No | Historical record |
 
 ## Findings
 

@@ -1,7 +1,10 @@
 # 12 — Baseline Execution Plan
 
-**Status:** plan approved for creation (Gate C). Execution is blocked on the
-measurement-foundation implementation and on the pilot budget cap.
+**Status:** plan approved for creation (Gate C). This is the original plan;
+the preconditions below were written at S0 and were not rewritten when the
+pilot ran. See 16 for what was actually executed. A per-stage budget cap has
+not been recorded; the plan's remaining stages stay blocked on it and on the
+measurement-foundation implementation.
 
 ## Preconditions
 
@@ -10,9 +13,9 @@ measurement-foundation implementation and on the pilot budget cap.
 - [ ] Pilot fixtures P1–P6 materialized and frozen (`10-evaluation-corpus.md`).
 - [ ] Thresholds and repetition counts frozen (`11-experimental-design.md`).
 - [ ] `SUBQ_API_KEY` present in the environment (verified present, never print it).
-- [ ] TypeSafe credentials loaded from `~/.config/agent-workflow/typesafe.env`
-      (verified loadable, never print them).
-- [ ] JEV skill linked at `~/.agents/skills/jev-decision-support` (done
+- [ ] TypeSafe credentials available to the executing environment
+      (never print them; credential storage locations are not recorded in this public repository).
+- [ ] JEV skill linked at the operator skill directory (done
       2026-12-12).
 - [ ] Benchmark and comparative-eval revisions recorded.
 - [ ] A new study directory reserved in the results repository.

@@ -6,7 +6,7 @@ what is blocked, and which gate is required. It is not a substitute for
 `docs/BACKLOG.md` for product work or for the OpenSpec change for normative
 measurement requirements.
 
-**Last updated:** 2026-12-13.
+**Last updated:** 2026-12-13 (the change log contains later entries; this file is a record, not a single snapshot).
 
 ## Status legend
 

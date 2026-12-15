@@ -12,7 +12,7 @@
 | Intent | OpenSpec changes (upstream) | Statements of intent whose implementation status was verified |
 | Unfinished work | `docs/BACKLOG.md` | Declared sole unfinished-work register |
 | Architecture description | `docs/ARCHITECTURE.md`, `README.md` | Claims checked against source |
-| Historical record | `agent-workflow-lab-notebook`, Git history, benchmark results | Preserved as chronology, not active instruction |
+| Historical record | `private-lab-notebook`, Git history, benchmark results | Preserved as chronology, not active instruction |
 | Skill behavior | Each skill's `SKILL.md` + scripts | Read directly |
 
 ## Conflicts and stale authorities

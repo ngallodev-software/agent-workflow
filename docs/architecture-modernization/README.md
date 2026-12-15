@@ -1,19 +1,56 @@
 # Agent-Workflow Architecture Modernization
 
-**Status:** Checkpoint 1 (repository and architecture reconciliation) complete,
-and the approved reconciliation actions were executed on 2026-12-12: branches
-and worktrees were retired per Gate A, documentation was archived to
-`docs/history/`, `openspec/` was created with the validated
-`measurement-foundation` change, and the measurement contract, corpus,
-experimental design, and baseline plan were written. No runtime simplification
-was implemented.
+**Status:** this package contains two kinds of statements, taken at two
+different times on 2026-12-12 and later. Each document says which snapshot it
+describes (see "Snapshots" below). Where two documents disagree, the later
+snapshot and the OpenSpec change win, and the earlier text is kept only as the
+record of what was found before reconciliation.
 
 **Investigation date:** 2026-12-12 (local environment).
-**Primary repository:** `agent-workflow` at `068ca99` (`master`, version 0.13.0).
+**Primary repository:** `agent-workflow` (version 0.13.0). The pre-reconciliation
+snapshot was taken at `068ca99` (`master`); revisions are recorded per document.
 **Method:** filesystem and Git discovery, Codebase Memory CLI index refresh
 (`codebase-memory-cli dev`, 8188 nodes / 23313 edges for `agent-workflow`),
 source inspection, OpenSpec and benchmark repository inspection, and reading of
-the JEV/SNAP/TypeSafe integration sources. No comparative model benchmark was run.
+the JEV/SNAP/TypeSafe integration sources. Later in the same period, a pilot of
+single-pair smokes and three-repetition runs was executed in the benchmark
+repository (see 16), and one minimal live call per semantic mechanism plus one
+two-call triage batch were made (see 13).
+
+No runtime simplification was implemented.
+
+## Snapshots
+
+| Snapshot | Describes | Documents that are primarily this snapshot |
+|---|---|---|
+| S0: pre-reconciliation | Repository, Git and documentation state as found. Per the documents of that snapshot: no `openspec/` directory in `agent-workflow`, no model calls made by this work, and the JEV skill not linked into the operator skill directory. | 00, 02, 03, 04, 06 (findings), 07, 08, 01 (inventory and proposed plan) |
+| S1: post-reconciliation | State after the approved actions: documentation moved to `docs/history/`, `openspec/` created with the `measurement-foundation` change, branch and worktree cleanup executed locally, JEV linked, one live call per semantic mechanism and one triage batch executed. | 01 (execution record), 09, 10, 11, 12, 13 (live sections), 16, `openspec/` |
+
+Statements that appear contradictory are resolved by snapshot:
+
+- OpenSpec: at S0 `agent-workflow` had no `openspec/` directory and its
+  location was an open question. At S1 `openspec/` exists in this repository
+  and hosts the `measurement-foundation` change. OpenSpec itself remains the
+  upstream specification authority.
+- Model calls: at S0 no model call had been made. At S1 four live calls were
+  made (one minimal call to each of JEV and SNAP, then one batch triage call to
+  each), plus
+  the benchmark pilot runs described in 16. Documents written for S0 that say
+  "no model calls" refer to S0 only.
+- Credentials: at S1 the calls above succeeded, which indicates that the
+  credentials were usable. This package records no credential values or
+  storage locations, and no per-stage budget cap has been set (see 12).
+
+## Public/private boundary
+
+This package is published. It uses `<workspace>/` for local checkout roots and
+omits hostnames, addresses, account names, and credential locations. Detailed
+operational inventory (absolute paths, per-worktree locations, dirty-file
+lists) is retained privately and is not part of this repository. The same
+convention is used by the benchmark documentation tidy-up
+(`agent-workflow-benchmark` PR #108). Moving a document to a differently named
+directory in a public repository does not make it private; sensitive detail is
+removed or kept outside the repository, not relocated within it.
 
 ## Evidence legend
 
@@ -22,13 +59,17 @@ Every claim in this package is labeled or contextually attributable as one of:
 | Label | Meaning |
 |---|---|
 | **Verified** | Observed directly in the environment, Git, or source at the stated revision. |
-| **Measured** | A number produced by the Codebase Memory index, file counts, or an existing benchmark record. No new benchmark measurements were produced. |
+| **Measured** | A number produced by the Codebase Memory index, file counts, or an existing benchmark record. No benchmark measurements were produced by the S0 investigation itself. |
 | **Inference** | A conclusion drawn from source/docs/commits but not directly executed. |
 | **Hypothesis** | A testable proposition that still needs an experiment. |
 | **Open question** | Unknown; requires evidence or a decision. |
 
 No token or cost saving in this package is presented as measured. Historical
 benchmark observations are quoted only from the existing results repository.
+Benchmark pilot numbers in 16 are descriptive, are not composite-eligible, and
+are cross-referenced to the results repository rather than reproduced as
+conclusions. Claims that could not be checked against the repository or Git
+are marked **Unverified**.
 
 ## Document index
 
@@ -47,6 +88,7 @@ benchmark observations are quoted only from the existing results repository.
 | [11-experimental-design.md](11-experimental-design.md) | Hypotheses, endpoints, decision rules, experiment register |
 | [12-baseline-execution-plan.md](12-baseline-execution-plan.md) | Staged pilot execution, budget, verification, rollback |
 | [13-skill-and-integration-assessment.md](13-skill-and-integration-assessment.md) | Preliminary JEV, SNAP, and TypeSafe AI assessment |
+| [mechanism-register.md](mechanism-register.md) | Mechanism, guarantee, cost, native alternative, experiment, disposition |
 | [16-modernization-roadmap.md](16-modernization-roadmap.md) | Durable master todo, stage status, dependency graph, next actions |
 
 The normative measurement specification is the OpenSpec change
@@ -58,7 +100,7 @@ measurements and architecture selection rather than precede them.
 
 ## Checkpoint 1 report
 
-### 1. Repository reconciliation findings
+### 1. Repository reconciliation findings (S0 snapshot)
 
 - **Verified:** the ecosystem is 14 inspected repositories plus 23 worktree
   entries of `agent-workflow` (see 00). Only `agent-workflow` is the core
@@ -69,7 +111,7 @@ measurements and architecture selection rather than precede them.
   `agent-workflow-typesafe-ai` is a retired plugin; `jev-decision-support`,
   `subq.ai` (SNAP), and `typesafe-ai-implementation-skill` are skills;
   `codebase-memory-cli` and `herdr` are independent projects with shared
-  concepts; `agent-workflow-lab-notebook` is the private historical record.
+  concepts; `private-lab-notebook` is the private historical record.
 - **Verified:** `master` equals `origin/master` at `068ca99`. There are 93 local
   branches: 13 merged, 46 with zero unique commits (patch-equivalent), and 33
   with unique commits. There are 14 remote heads, one stale remote-tracking ref
@@ -99,10 +141,15 @@ scope. Details and module mapping are in 04 and 07.
   tests and a CI workflow.
 - **Verified:** the SpecGen shared-contract path was retired in 0.13.0; the
   import produces `native-job/v2` with no SpecGen dependency.
-- **Verified:** `openspec/` now exists in `agent-workflow` (OpenSpec 1.13.2)
-  and hosts the validated `measurement-foundation` change. OpenSpec remains an
-  upstream specification authority; this repository is also a spec host for
-  the modernization work.
+- **S0 (Verified):** `agent-workflow` had no `openspec/` directory; OpenSpec was
+  used only as an upstream import source.
+- **S1 (Verified):** `openspec/` exists in `agent-workflow` (OpenSpec 1.13.2)
+  and hosts the `measurement-foundation` change, which passes
+  `openspec validate --all --strict` (see Validation in the PR). OpenSpec
+  remains the upstream specification authority; this repository is also a spec
+  host for the modernization work. Whether the long-term home of the contract
+  is this repository or the benchmark repository is not decided (see
+  `openspec/changes/measurement-foundation/design.md`, open questions).
 
 ### 4. Existing benchmark capabilities
 
@@ -172,17 +219,17 @@ orchestration-heavy task, add skill arms behind experimental configuration, and
 keep the evaluator independent of the mechanism under test. Full proposal in 08
 section "Measurement foundation".
 
-### 9. Gate status
+### 9. Gate status (S1)
 
-| Gate | Decision | Status (2026-12-12) |
+| Gate | Decision | Status |
 |---|---|---|
-| A | Branch/worktree dispositions | **Approved and partially executed.** 8 merged worktrees retired, 44 patch-equivalent branches deleted, 45 archive tags created, stale ref pruned. 5 merged branches kept because their worktrees are dirty; 2 patch-equivalent branches kept for worktrees; 33 unique branches tagged and pending review; 5 stashes untouched |
-| A | Retire stale worktrees | Executed only for clean worktrees; dirty ones preserved |
-| B | Feature-value hypotheses as ablation shortlist | **Approved** (used as the basis for the experiment register) |
-| C | Measurement contract, corpus, configurations | **Approved; created.** `09`–`12` plus the validated OpenSpec change `measurement-foundation` |
-| C | OpenSpec location | **Resolved:** `agent-workflow/openspec/` initialized with OpenSpec 1.13.2 |
-| C | API credentials/budget | **Verified:** `SUBQ_API_KEY` present; TypeSafe key loads. One minimal live call per mechanism succeeded. Per-stage pilot cap still to be set |
-| E | Documentation archival | **Approved and executed** (moves and banners, no deletion) |
+| A | Branch/worktree dispositions | **Approval: unverified in this repository** (no approval record is stored here; the maintainer should confirm). Executed locally as described in 01: 8 clean merged worktrees retired, 44 patch-equivalent branches deleted, 2 further patch-equivalent worktrees retired, 45 archive tags created (local only, none pushed), stale ref pruned. 5 merged branches kept because their worktrees are dirty; 33 unique branches kept and tagged; 5 stashes untouched. Recoverability is partial: see "Cleanup provenance" in 01 |
+| B | Feature-value hypotheses as ablation shortlist | Recorded as approved by the maintainer; used as the basis for the experiment register |
+| C | Measurement contract, corpus, configurations | Contract and OpenSpec change created and validated; **not implemented to acceptance** (tasks 1.1, 1.3, 2.1, 2.3, 2.4 and others remain open in `tasks.md`) |
+| C | OpenSpec location | Resolved for now: `agent-workflow/openspec/`. Long-term home of the contract is an open decision |
+| C | API credentials/budget | Credentials usable (calls succeeded). Per-stage pilot cap **not yet set**. External-service data-handling terms and licensing are **unverified** and must be checked before any further private context is transmitted (see 13) |
+| D | Review of baseline results | Pending; pilot results are descriptive only (see 16) |
+| E | Documentation archival | Executed (moves and banners). Nothing was deleted |
 | E | Implementation of architectural simplifications | **Pending.** No runtime change has been made |
 
 No gate is bypassed by this package.

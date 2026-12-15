@@ -6,14 +6,19 @@
 contract for implementers and reviewers. If they disagree, the OpenSpec change
 wins.
 
-**Status:** approved for creation (Gate C), not yet implemented.
+**Status (S1):** contract written and validated as an OpenSpec change;
+implementation is partial and tracked in
+`openspec/changes/measurement-foundation/tasks.md`. Open decisions are
+recorded in the design (identity composition, accounting model details) and
+are marked below.
 
 ## Definitions
 
 | Term | Meaning |
 |---|---|
-| Experiment | One task x one configuration x one repetition, identified by a contract hash |
-| Run | One execution of an experiment by a harness |
+| Configuration | What is compared: harness, model, capabilities, skills, orchestration, evaluation setup |
+| Experiment | One task x one configuration x one repetition |
+| Run | One execution of an experiment by a harness; may carry timestamps, host class, and storage location |
 | Task | The frozen fixture and requirements |
 | Agent | A model-driven actor inside a run |
 | Attempt | One try of a task; retries create new attempts under the same task |
@@ -28,8 +33,8 @@ wins.
 Required fields:
 
 ```text
-experiment_id            # canonical hash of the contract below
-created_at
+experiment_id            # canonical hash; see "Identity composition" below
+created_at               # provenance; see "Identity composition" below
 hypothesis_id
 task.fixture_digest      # SHA-256 of the immutable task tree
 task.source              # benchmark suite / external target / repo
@@ -51,8 +56,21 @@ reproducibility.source_commits{}, tool_versions{}, prompts_digest, seeds,
 evidence.raw_path, index_path, retention_class
 ```
 
-Canonicalization: JSON with sorted keys, no NaN, UTF-8. Two contracts with any
-different field have different `experiment_id`.
+Canonicalization: JSON with sorted keys, no NaN, UTF-8.
+
+### Identity composition (open decision)
+
+Three identities are kept apart: configuration identity, experiment identity
+(task x configuration x repetition), and run identity. Which fields enter each
+hash is **an open decision**, recorded as D12 in the OpenSpec design. It must
+be settled with `agent-workflow-benchmark` PR #111 before `experiment/v1` is
+stabilized. That PR's current behavior hashes the whole contract, including
+`created_at` and the evidence paths, so the same experiment run on another
+machine would receive a different identity. The proposed default is that
+timestamps and storage paths are run provenance and are not in the
+configuration or experiment hash; this is not yet implemented or agreed.
+Digest and source-identity formats are to be validated, and not-applicable
+fields are declared rather than omitted.
 
 ## Event envelope
 
@@ -62,7 +80,8 @@ experiment_id, run_id, task_id, agent_id, attempt
 kind
 started_at, ended_at, status
 model, provider
-input_tokens, output_tokens, cached_input_tokens, reasoning_tokens
+input_tokens, output_tokens, cached_input_tokens, cache_write_tokens,
+reasoning_tokens, token_relationships, reported_total_tokens
 cost_billed, cost_estimated, currency
 tool_name, error_class
 artifact_refs[]
@@ -83,13 +102,37 @@ Rules:
 
 ### Tokens
 
-Record input, output, cached input, and reasoning tokens when exposed. Report
-`unavailable` otherwise. Total billed tokens are the provider's total where
-available, otherwise the sum of measured categories with the method recorded.
+Record input, output, cached input, cache-write, and reasoning tokens when the
+provider exposes them. Counts are nonnegative integers. A category the provider
+does not expose is `unavailable`; a reported `0` stays `0`.
+
+Provider-reported totals and derived totals are different fields:
+
+| Field | Meaning | Allowed label |
+|---|---|---|
+| `reported_total_tokens` | The provider's own total, when present | provider-reported |
+| `derived_total_tokens` | Local sum with a recorded method, the categories summed, and the categories missing or of unknown relationship | derived; partial when any category is missing |
+
+A partial sum is never called billed, total, or complete. If the two totals
+disagree, both are shown.
+
+Category relationships are recorded per provider and model, because providers
+differ and the contract does not assume one convention:
+
+| Relationship | Values | Consequence for a derived total |
+|---|---|---|
+| cached input vs input | included in input / additional to input / unknown | included: do not add again; additional: add; unknown: no derived total |
+| reasoning vs output | included in output / additional / unknown | same rule |
+| cache read vs cache write | separate counters and prices / combined / unknown | do not merge when prices differ |
+
+Which relationship applies to a given provider is not asserted in this
+document; it is recorded from that provider's documentation when an adapter is
+written (open question in the design).
 
 ### Cost
 
-- `cost_billed`: provider-reported.
+- `cost_billed`: provider-reported. A cost computed from a partial token sum is
+  never `cost_billed`.
 - `cost_estimated`: locally computed, with `pricing_snapshot` naming source,
   date, model, and provider.
 - Missing cost is `unavailable`, never `0`.
@@ -120,8 +163,19 @@ The report aggregates the event tree by:
 - first attempt versus retry;
 - successful versus interrupted runs (for recovery value).
 
-For a skill arm, three costs are separated: skill instructions, invocation
-request/response, and interpretation of the answer. For a recovery mechanism,
+Each attributed quantity has a basis: **observed** (reported for that event),
+**derived** (computed from observed events by a stated rule), **estimated**
+(model or assumption recorded), or **unavailable**. Do not state precision
+beyond the basis, and count a token once.
+
+For a skill arm, three costs are considered: skill instructions, invocation
+request/response, and interpretation of the answer. Only the invocation
+request/response is normally observable. Skill instructions are sent inside a
+model call that reports one usage figure, and interpretation is part of the
+agent's ordinary reasoning, so these two are recorded as `unavailable` or as
+`estimated` with the method named (for example, a tokenizer count of the
+instruction text), never as observed. The skill's share is a view of the
+call's tokens and is not added on top of them. For a recovery mechanism,
 report both the overhead in successful runs and the savings in interrupted runs;
 expected value is evaluated over the corpus, not one run.
 
@@ -180,7 +234,7 @@ rewritten. Retention class is recorded in the manifest.
 - Source commits for every harness, skill, and integration.
 - Tool versions (Python, provider CLIs, benchmark, comparative-eval).
 - Prompt digests, seeds, execution order, host identity class.
-- Model and provider identity as reported at run time.
+- Model and provider identity: requested identity and the identity reported at run time, both recorded; pinned where the provider offers it.
 
 ## Acceptance criteria
 
@@ -199,8 +253,8 @@ The foundation is accepted only when:
 ## Conformance checks
 
 - Schema validation for `experiment/v1` and the event envelope.
-- Identity test: mutate each field, expect a different `experiment_id`.
-- Accounting test: a missing reasoning-token field yields `unavailable`.
+- Identity test: mutate each identity-bearing field and expect a different identity; vary only run provenance and expect the same configuration and experiment identity (once D12 is settled).
+- Accounting test: a missing reasoning-token field yields `unavailable`; a partial sum is labeled partial; non-integer, negative, and non-finite counts are rejected; a cached-input count included in input is not added twice.
 - Attribution test: a synthetic event tree aggregates to known totals.
 - Independence test: a self-judging configuration is rejected.
 - Historical immutability test: manifest hashes of BM3–BM6 are unchanged.

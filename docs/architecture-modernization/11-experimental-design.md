@@ -1,6 +1,11 @@
 # 11 — Experimental Design
 
-**Status:** design approved for creation (Gate C). No experiment has been run.
+**Status:** design approved for creation (Gate C). At the time of writing no
+experiment had been run. The pilot described in 16 was later executed as
+descriptive single-pair and three-repetition runs (not composite-eligible);
+the `Status` column below was not updated for it and no confirmatory
+experiment has been run. EXP-009 is the only entry marked complete, and it is
+advisory (see 13).
 Numeric margins are deliberately not fabricated: they will be fixed from the
 pilot's measured variance before any confirmatory run.
 

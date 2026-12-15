@@ -1,9 +1,13 @@
 # 01 — Git Reconciliation
 
-**Repository:** `/lump/apps/agent-workflow`
+**Repository:** `<workspace>/agent-workflow`
 **Investigation date:** 2026-12-12
 **Default branch:** `master` (`origin/HEAD` -> `origin/master`)
 **Baseline:** `master` = `origin/master` = `068ca99` (2026-12-07)
+**Snapshots:** the sections up to "Proposed reconciliation plan" describe the
+pre-reconciliation state (S0). "Execution record" and "Cleanup provenance"
+describe the state after local cleanup (S1). Absolute paths are replaced by
+`<workspace>/`; the detailed per-worktree inventory is kept privately.
 
 ## Method and safety
 
@@ -15,7 +19,8 @@
 - `git cherry` is a heuristic: it compares patch IDs, so a rebased or
   conflict-resolved commit may appear unique even when its intent is merged, and
   vice versa. Final deletion requires a diff spot check or an archive tag.
-- No branch was deleted and no stash was dropped.
+- At S0 no branch was deleted and no stash was dropped. Later deletions are
+  described in the execution record.
 
 ## Summary
 
@@ -238,9 +243,39 @@ Remaining local branches: 39 (master, 5 merged branches with dirty worktrees,
 33 unique branches). Remaining remote heads: 13 (master + 12). Remaining
 worktrees: 13.
 
-The 33 unique branches were triaged on 2026-12-12 (table below): 26
-superseded/abandoned, 6 historical evidence, 1 regression candidate
-(`impl/msg-005-ack-action-repair-r4`). All remain tagged and none was deleted.
+The 33 unique branches were triaged on 2026-12-12 (table below). The triage
+labels (26 superseded/abandoned, 6 historical evidence, 1 regression
+candidate, `impl/msg-005-ack-action-repair-r4`) are **provisional**. They rest on
+a 20-line sample per branch plus advisory JEV/SNAP output, which is not an
+independent label source. All 33 remain as branches and tags; none was deleted,
+and none should be deleted on the basis of this triage alone. Each needs a
+reviewer to read the diff.
+
+## Cleanup provenance
+
+What was checked on 2026-12-14 with read-only commands (`git tag`,
+`git ls-remote`, `git merge-base --is-ancestor`, `git for-each-ref --contains`),
+and what was not.
+
+| Claim | Status |
+|---|---|
+| Gate A approval was given before the destructive steps | **Unverified here.** No approval record is stored in this repository; the maintainer should confirm and, if wanted, attach the record privately |
+| 45 archive tags exist | **Verified** (45 local tags matching `archive/*`, all pointing at commits) |
+| Archive tags are remote backups | **False.** `git ls-remote --tags origin 'archive/*'` returns none. The tags are local refs only |
+| Archive tags match the recorded commit identities | **Verified** for all 33 `archive/2026-12/local/*` tags: tag target equals the tip recorded in `evidence/branch-triage.json` and equals the current local branch tip. The 12 `archive/2026-12/remote/*` tags were checked against `evidence/archive-tags.txt` (no mismatch) |
+| The 33 unique local branches are recoverable if this clone is lost | **No.** None of the 33 tag targets is reachable from any remote ref, so these commits exist only in this clone. Pushing the tags (or a bundle) is a precondition before any of them is deleted |
+| The 12 remote-branch tags are recoverable | **Yes**, as long as the corresponding remote heads exist: their targets are reachable from remote-tracking refs |
+| Deleted merged branches are recoverable | **Verified** for the 11 distinct tips recorded for the 13 merged branches: each is an ancestor of `origin/master` |
+| Deleted patch-equivalent branches are recoverable | **Weak.** Equivalence came from `git cherry` patch IDs, a heuristic. Of the abbreviated tips recorded in this document, 44 are reachable from no ref. Their objects were still present locally when checked, but only through unreachable-object retention (reflog and `git gc` policy), not through a tag or bundle. They are not backed up |
+| Exact identities of the deleted patch-equivalent branches | Recorded as abbreviated 7-character tips in this document only. A full-hash manifest was not produced |
+| The 5 dirty-worktree branches and the 5 stashes are intact | **Verified** for the 5 branches (still present locally) and 5 stashes (`git stash list`). Their uncommitted content was not inspected or backed up |
+| Archive manifest | `evidence/archive-tags.txt` lists abbreviated tips and tag names. It is not signed or hashed, and it does not list the deleted patch-equivalent branches |
+
+Required before further cleanup: push the archive tags or create a bundle of
+all 45 targets, record full commit hashes in a manifest, and obtain a recorded
+approval. Remaining unique branches are not to be deleted on JEV/SNAP output or
+the provisional triage above.
+
 ## Unique-branch triage (2026-12-12)
 
 Deterministic Git evidence first, then JEV and SNAP as independent advisory evaluators on the same 33-branch state and questions. Machine-readable register: `evidence/branch-triage.json`. Semantic answers are advisory; dispositions are based on source and history inspection.
@@ -286,4 +321,5 @@ Interpretation:
 - `regression_candidate` means master lacks functions the branch adds and still contains code it deletes; it needs review, not automatic merge.
 - `abandoned_superseded` means the branch content is already represented in master, targets a removed architecture, or is a retry/evidence checkpoint.
 - `historical_evidence` means handoff/qualification artifacts for a retired integration; preserve, do not merge.
-- JEV and SNAP agreed on 16/33 branches. On the 26 branches classified superseded, mean P(abandoned) was 0.32 (JEV) and 0.24 (SNAP). Both rated the one regression candidate as non-regression (JEV abandoned 0.35; SNAP valuable 0.43). Neither is a reliable sole judge.
+- JEV and SNAP gave the same top choice on 16/33 branches. This is agreement between the two services only; it is not accuracy, because no independent labels exist. The `Disposition` column was set from source and history inspection of sampled lines and is itself provisional (see above). Neither service output is a basis for deleting a branch.
+- Specific cases checked against deterministic evidence: `fix/open-github-issues` is deterministically superseded (its PR #91 is merged; 18/20 sampled added lines are in master), and the two services disagreed about it (JEV insufficient_evidence 0.42, SNAP regression_fix 0.54). `impl/msg-005-ack-action-repair-r4` was the only `regression_candidate`; JEV and SNAP assigned it abandoned_superseded (0.35) and valuable_unmerged (0.43) respectively.

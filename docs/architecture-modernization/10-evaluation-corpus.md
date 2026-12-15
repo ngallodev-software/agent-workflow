@@ -1,7 +1,8 @@
 # 10 — Evaluation Corpus
 
-**Status:** design approved for creation (Gate C). Fixtures are not yet
-materialized; no task text is invented here. Every entry names an existing
+**Status:** design approved for creation (Gate C). This text is the S0/S1
+design; fixtures were authored later in the benchmark repository (see 16 and
+the table below). No task text is invented here. Every entry names an existing
 source or is marked `TO-BE-AUTHORED` with an explicit owner decision.
 
 ## Principles

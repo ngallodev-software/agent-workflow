@@ -4,7 +4,8 @@
 **Repositories:** `agent-workflow-benchmark` (`c9a3f55`, v0.6.9),
 `agent-workflow-benchmark-results` (`b6f7b42`),
 `agent-workflow-comparative-eval` (`83fd1ca`, 0.3.4).
-**No new benchmark was run for this document.**
+**No new benchmark was run for this document.** Snapshot S0 (see README
+"Snapshots"); later benchmark work is tracked in 16 and the OpenSpec tasks.
 
 ## What already exists
 
