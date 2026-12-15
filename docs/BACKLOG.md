@@ -66,7 +66,9 @@ This corpus should also be usable as reusable prompt-pack/corpus-body benchmark 
 
 The MDF-1 pilot (2026-12-13) ran 18 sealed pairs and proved the measurement path, but 0 pairs were eligible and no treatment effect was established. Report: `agent-workflow-benchmark-results/mdf-1-pilot-20261213` (results PR #12, merged 2026-12-14). These are proposed follow-ups from that evidence; existing entries remain authoritative.
 
-**Status (2026-12-14):** pair-state layout #113 merged; provenance #114 merged; visual eligibility #115 in review; page-error diagnostics #116 merged with follow-ups #117 in review; results #12 merged; BKL-012 in progress; MDF-004 and ARCH-001/002 not started.
+**Status (2026-12-14):** pair-state layout #113 merged; provenance #114 merged; page-error diagnostics #116 and follow-ups #117 merged; visual review reconciliation #118 in review; corpus expansion #119 in review; visual eligibility #115 open and conflicting after #117 (needs rebase); results #12 merged; MDF-004 and ARCH-001/002 not started.
+
+**BKL-012 approved follow-ups (2026-12-14):** author LC-3 as a harder multi-hop retrieval task over the pinned `codebase-memory-cli` target; generate the AP-3 ambiguity-oracle task; re-author the six agent-job classes as modern fixtures; add reproducible tool-failure injection for TF-1/TF-2; promote `p6-openspec-v1` then `p5-cbm-workspace-v1` preserving digests; resolve non-visual eligibility via MDF-001.
 
 ### MDF-001 — Make visual-capture eligibility and the visual check precise
 

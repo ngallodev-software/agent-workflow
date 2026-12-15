@@ -256,3 +256,7 @@ Not parallelizable without contamination: baseline runs before the measurement c
   follow-up PRs opened: #114 executed-source provenance, #115 visual
   eligibility/check, #116 page-error diagnostics, #117 visual/DOM follow-ups;
   #113 pair-state layout merged.
+- 2026-12-14: corpus expansion (pilot-v2 matrix plus the `security-boundary-v1`
+  suite) and the MDF-1 visual review reconciliation opened as benchmark PRs
+  #119 and #118. #115 conflicts with the merged #117 changes and needs a rebase
+  before review.
