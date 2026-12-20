@@ -68,6 +68,8 @@ The MDF-1 pilot (2026-12-13) ran 18 sealed pairs and proved the measurement path
 
 **Status (2026-12-14):** pair-state layout #113 merged; provenance #114 merged; page-error diagnostics #116 and follow-ups #117 merged; visual review reconciliation #118 in review; corpus expansion #119 in review; visual eligibility #115 open and conflicting after #117 (needs rebase); results #12 merged; MDF-004 and ARCH-001/002 not started.
 
+**Status (2026-12-20):** all of the above merged, plus #120 hygiene (corpus digests refreshed, version constants aligned; benchmark suite green). New work: LC-3 materialized as `cbm-multihop-v1` (#121) and the remaining visual-harness follow-ups (#122). Open questions recorded: LC-3 needs arm-run evidence before it replaces LC-1; its fixture is a documented subset of the target; the download check should close an open detail dialog before export and its failure detail should carry the observed ranks (SNAP advised both); and the confirmatory design (target effect, floor, repetitions, task set) should be predeclared before further comparative runs (SNAP 0.999). SNAP ranked an LC-3 pilot as the next corpus task (0.993).
+
 **BKL-012 approved follow-ups (2026-12-14):** author LC-3 as a harder multi-hop retrieval task over the pinned `codebase-memory-cli` target; generate the AP-3 ambiguity-oracle task; re-author the six agent-job classes as modern fixtures; add reproducible tool-failure injection for TF-1/TF-2; promote `p6-openspec-v1` then `p5-cbm-workspace-v1` preserving digests; resolve non-visual eligibility via MDF-001.
 
 ### MDF-001 — Make visual-capture eligibility and the visual check precise

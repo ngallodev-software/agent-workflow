@@ -260,3 +260,8 @@ Not parallelizable without contamination: baseline runs before the measurement c
   suite) and the MDF-1 visual review reconciliation opened as benchmark PRs
   #119 and #118. #115 conflicts with the merged #117 changes and needs a rebase
   before review.
+- 2026-12-20: #113–#120 merged (including the post-merge digest/version
+  hygiene), leaving the benchmark main suite green. LC-3 was materialized as
+  `cbm-multihop-v1` (#121) and the remaining visual-harness follow-ups opened as
+  #122. SNAP was used as an advisory input on the agents' open questions; its
+  answers and the unresolved items are recorded in `docs/BACKLOG.md`.
