@@ -70,6 +70,10 @@ The MDF-1 pilot (2026-12-13) ran 18 sealed pairs and proved the measurement path
 
 **Status (2026-12-20):** all of the above merged, plus #120 hygiene (corpus digests refreshed, version constants aligned; benchmark suite green). New work: LC-3 materialized as `cbm-multihop-v1` (#121) and the remaining visual-harness follow-ups (#122). Open questions recorded: LC-3 needs arm-run evidence before it replaces LC-1; its fixture is a documented subset of the target; the download check should close an open detail dialog before export and its failure detail should carry the observed ranks (SNAP advised both); and the confirmatory design (target effect, floor, repetitions, task set) should be predeclared before further comparative runs (SNAP 0.999). SNAP ranked an LC-3 pilot as the next corpus task (0.993).
 
+**LC-3 pilot (2026-12-20):** `lc3-smoke-20261220`, one pair, both arms, `codex-cli`/`gpt-6-luna` high. Both arms eligible at **98/100**; control 356.8 s / 947,923 tokens, workflow 320.4 s / 757,017 tokens. Both lost the same 2 points on `scope.changed-paths` because the harness `.awb/` stage directory is counted as an added path. LC-3 is **not ready to replace LC-1**: the single pair is at ceiling with a zero delta and needs a multi-pair pilot with a separating margin. Run record in PR #123.
+
+**Download follow-ups (PR #124):** dialog dismissal before export and rank detail in the failure line; full suite 461 passed. Remaining open: `product_scoring` still grants export credit from rows/json while `ranks_complete` is observation-only; dialog detection is attribute-based; the reload fallback loses in-page state.
+
 **BKL-012 approved follow-ups (2026-12-14):** author LC-3 as a harder multi-hop retrieval task over the pinned `codebase-memory-cli` target; generate the AP-3 ambiguity-oracle task; re-author the six agent-job classes as modern fixtures; add reproducible tool-failure injection for TF-1/TF-2; promote `p6-openspec-v1` then `p5-cbm-workspace-v1` preserving digests; resolve non-visual eligibility via MDF-001.
 
 ### MDF-001 — Make visual-capture eligibility and the visual check precise

@@ -265,3 +265,7 @@ Not parallelizable without contamination: baseline runs before the measurement c
   `cbm-multihop-v1` (#121) and the remaining visual-harness follow-ups opened as
   #122. SNAP was used as an advisory input on the agents' open questions; its
   answers and the unresolved items are recorded in `docs/BACKLOG.md`.
+- 2026-12-20: the first LC-3 real-arm smoke pair ran (`lc3-smoke-20261220`):
+  both arms eligible at 98/100 with a zero score delta, so LC-3 is not yet a
+  replacement for LC-1 (PR #123). The ui.download dialog/rank follow-ups opened
+  as #124.
