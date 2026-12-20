@@ -1,0 +1,49 @@
+# Archive tags created 2026-12-12
+
+These tags are LOCAL refs in this checkout, not remote backups. Push them if they must survive loss of this repository.
+
+ed6a53a  archive/2026-12/local/chore/rel-002-security-closeout
+ff85ba7  archive/2026-12/local/fix/evidence-001-patch-capture
+f59ec15  archive/2026-12/local/fix/open-github-issues
+82fd8ad  archive/2026-12/local/fix/prompt-pack-continuation-recovery
+a6c9b22  archive/2026-12/local/impl/aw-gitdir-001
+e630cab  archive/2026-12/local/impl/benchmark-man-page-20260801
+d2e05ca  archive/2026-12/local/impl/comp-001
+9a0d5df  archive/2026-12/local/impl/h0-00
+df21bcc  archive/2026-12/local/impl/h0-00-retry3
+baa6d24  archive/2026-12/local/impl/h0-00-retry4
+daf4ca3  archive/2026-12/local/impl/h0-01
+a4c7400  archive/2026-12/local/impl/hard-002-rerun-20260726
+1973eff  archive/2026-12/local/impl/hard-005
+b86fc0a  archive/2026-12/local/impl/hook-dogfood-001
+4b265e8  archive/2026-12/local/impl/lease-001
+8e8404d  archive/2026-12/local/impl/msg-001-acceptance-r4
+1a2f017  archive/2026-12/local/impl/msg-001-acceptance-repair-r3
+ad6b85d  archive/2026-12/local/impl/msg-005-ack-action-repair-r4
+1c20303  archive/2026-12/local/impl/msg-005-closeout-r2
+7001842  archive/2026-12/local/impl/msg-005-restart-reconstruction
+e2b411d  archive/2026-12/local/impl/msg-005-review-fix-r3
+91f2fc3  archive/2026-12/local/impl/msg-005-status-repair
+d7d7083  archive/2026-12/local/impl/orch-cli-entrypoints-20260802
+6e56fe7  archive/2026-12/local/impl/proc-001-r1
+0647baf  archive/2026-12/local/impl/proc-005
+74ac98c  archive/2026-12/local/impl/proc-005-interactive-r3
+e29d4ac  archive/2026-12/local/impl/proc-005-operator-enforcement-r2
+0eec5c1  archive/2026-12/local/impl/rel-009-jenkins-post-commit-r2-20260802
+7648418  archive/2026-12/local/refactor/phase0-2-checkpoint4-20260824
+e708825  archive/2026-12/local/refactor/phases8-9
+1f4a16d  archive/2026-12/local/review/h3-00
+ce6a435  archive/2026-12/local/review/h3-00-retry2
+7485ed6  archive/2026-12/local/terra/jenkins-011-test-migration
+86859e7  archive/2026-12/remote/benchmark-0.3.2
+638b091  archive/2026-12/remote/bm5-simplification-opt010-015
+8fec25a  archive/2026-12/remote/docs/bm3-semantic-qualification
+b955143  archive/2026-12/remote/feat/bm3-core-observability-docs
+6db16b2  archive/2026-12/remote/feat/openspec-legacy-specgen-optional
+6a80049  archive/2026-12/remote/fix/benchmark-0.2.9-stack-pin
+07d20b2  archive/2026-12/remote/fix/comparative-eval-0.3.2-compat
+0c0d5a3  archive/2026-12/remote/fix/comparative-eval-032-compat-test-gate
+6a8cab0  archive/2026-12/remote/fix/pull-all-passive-auth
+8ecf090  archive/2026-12/remote/fix/pull-all-use-native-git-auth
+6820d91  archive/2026-12/remote/herdr-overhaul-bootstrap
+4faf64e  archive/2026-12/remote/release/0.12.1
