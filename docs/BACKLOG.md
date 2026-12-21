@@ -68,7 +68,7 @@ The MDF-1 pilot (2026-12-13) ran 18 sealed pairs and proved the measurement path
 
 **Status (2026-12-14):** pair-state layout #113 merged; provenance #114 merged; page-error diagnostics #116 and follow-ups #117 merged; visual review reconciliation #118 in review; corpus expansion #119 in review; visual eligibility #115 open and conflicting after #117 (needs rebase); results #12 merged; MDF-004 and ARCH-001/002 not started.
 
-**Status (2026-12-20):** all of the above merged, plus #120 hygiene (corpus digests refreshed, version constants aligned; benchmark suite green). New work: LC-3 materialized as `cbm-multihop-v1` (#121) and the remaining visual-harness follow-ups (#122). Open questions recorded: LC-3 needs arm-run evidence before it replaces LC-1; its fixture is a documented subset of the target; the download check should close an open detail dialog before export and its failure detail should carry the observed ranks (SNAP advised both); and the confirmatory design (target effect, floor, repetitions, task set) should be predeclared before further comparative runs (SNAP 0.999). SNAP ranked an LC-3 pilot as the next corpus task (0.993).
+**Status (2026-12-20):** all of the above merged, plus #120 hygiene (corpus digests refreshed, version constants aligned; benchmark suite green); #121–#124 merged later the same day (benchmark `main` suite 463 passed). New work: LC-3 materialized as `cbm-multihop-v1` (#121) and the remaining visual-harness follow-ups (#122). Open questions recorded: LC-3 needs arm-run evidence before it replaces LC-1; its fixture is a documented subset of the target; the download check should close an open detail dialog before export and its failure detail should carry the observed ranks (SNAP advised both); and the confirmatory design (target effect, floor, repetitions, task set) should be predeclared before further comparative runs (SNAP 0.999). SNAP ranked an LC-3 pilot as the next corpus task (0.993).
 
 **LC-3 pilot (2026-12-20):** `lc3-smoke-20261220`, one pair, both arms, `codex-cli`/`gpt-6-luna` high. Both arms eligible at **98/100**; control 356.8 s / 947,923 tokens, workflow 320.4 s / 757,017 tokens. Both lost the same 2 points on `scope.changed-paths` because the harness `.awb/` stage directory is counted as an added path. LC-3 is **not ready to replace LC-1**: the single pair is at ceiling with a zero delta and needs a multi-pair pilot with a separating margin. Run record in PR #123.
 
@@ -97,6 +97,8 @@ All MDF-1 runs record `agent-workflow-benchmark` at `c9a3f55` even though the se
 ### MDF-004 — Predeclare the confirmatory design from pilot variance
 
 The observed paired SD is ≈4.0 machine points; an indicative paired calculation needs ≈6 repetitions per task for a 5-point effect and ≈14 for 3 points. Fix the target effect, quality floor, repetitions and task set before the next comparative run.
+
+**Status (2026-12-20): frozen** in [11-experimental-design.md](architecture-modernization/11-experimental-design.md#confirmatory-design-mdf-004-frozen-2026-12-20): target effect 5 machine-score points, composite floor machine ≥ 70 / human ≥ 60, 6 paired repetitions per task, and a task-set rule drawn from the pilot-v2 matrix that excludes saturated tasks such as P5. The final task list is selected by that rule and recorded with digests before the run.
 
 **Done when:** a frozen confirmatory plan with a power rationale exists and no threshold is chosen after seeing the result.
 

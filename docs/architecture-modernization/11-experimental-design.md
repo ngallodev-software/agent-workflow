@@ -6,8 +6,10 @@ descriptive single-pair and three-repetition runs (not composite-eligible);
 the `Status` column below was not updated for it and no confirmatory
 experiment has been run. EXP-009 is the only entry marked complete, and it is
 advisory (see 13).
-Numeric margins are deliberately not fabricated: they will be fixed from the
-pilot's measured variance before any confirmatory run.
+Numeric margins are not fabricated: they were fixed from the MDF-1 pilot's
+measured variance and frozen as MDF-004 on 2026-12-20 (see
+[Confirmatory design (MDF-004)](#confirmatory-design-mdf-004-frozen-2026-12-20)
+below) before any confirmatory run.
 
 ## Questions
 
@@ -85,7 +87,49 @@ and evaluation as the treatment.
 
 The pilot estimates variance. Confirmatory sample size is computed from the
 pilot with a paired design and a power target, then frozen before the
-confirmatory run. No power claim is made now.
+confirmatory run. The frozen values are in the MDF-004 section below.
+
+## Confirmatory design (MDF-004, frozen 2026-12-20)
+
+This section is the predeclared confirmatory plan. Its thresholds are fixed
+from the MDF-1 pilot (2026-12-13, 18 sealed pairs, 0 eligible; mean paired
+machine-score delta −0.39, paired SD 3.99) and must not be chosen or changed
+after seeing a confirmatory result. The pilot report is
+`agent-workflow-benchmark-results/mdf-1-pilot-20261213`.
+
+| Parameter | Frozen value | Basis |
+|---|---|---|
+| Target effect | **5 machine-score points** (paired, workflow − control) | Smallest effect worth acting on that is affordable: a 3-point effect would need ≈14 repetitions per task at the observed SD |
+| Quality floor | **Composite eligibility requires machine ≥ 70 and human ≥ 60** (kept unchanged) | Existing per-task `composite` contract: weights 0.7 machine / 0.3 human, `minimum_machine_score` 70, `minimum_human_score` 60 |
+| Repetitions | **6 paired repetitions per task** | Paired power calculation from the observed SD ≈ 3.99: two-sided α = 0.05, 80% power gives n ≈ 5.0 for a 5-point effect, rounded up to 6 for task heterogeneity and ineligible pairs; ≈14 would be needed for a 3-point effect |
+
+**Power rationale.** For a paired comparison,
+`n = (z_{0.975} + z_{0.8})² · σ² / δ²` with `σ = 3.99` and `δ = 5` gives
+`7.85 · 15.92 / 25 ≈ 5.0`, so 6 repetitions is the conservative integer choice.
+This uses the pooled SD and ignores task heterogeneity, missing provider usage,
+and the eligibility gate, so it is a planning floor, not a guarantee. The same
+formula gives ≈14 repetitions for a 3-point effect, which is why 5 points is the
+declared target rather than 3.
+
+**Task-set rule.** The confirmatory task set is drawn from the frozen
+`pilot-v2` corpus matrix (`agent-workflow-benchmark/docs/CORPUS_MATRIX.md`,
+`docs/corpus/pilot-v2-matrix.json`) and is recorded with task digests before the
+run. A task is excluded if the pilot or matrix evidence shows saturation or no
+discriminating margin - for example P5 (`p5-cbm-workspace-v1`), which scored
+98/98 in every arm run, and any task at ceiling in both arms. Each included task
+must have an eligible-pair path: sealed visual capture where the task has a
+visual deliverable, and human review before any composite or winner claim. The
+final task list is not itself frozen here; the freeze is this rule plus the
+recorded digests of whichever tasks the rule selects.
+
+**Decision rule.** A treatment effect on machine quality is established only if
+the paired machine-score analysis over eligible pairs (all mandatory
+deterministic checks pass) shows a 95% confidence lower bound at or above the
+5-point target. A winner claim additionally requires the composite analysis
+(machine ≥ 70, human ≥ 60) to clear the benchmark winner policy's 5-point
+`minimum_composite_delta` with at least `minimum_eligible_pairs` (10) eligible
+pairs. Otherwise the result is inconclusive and the mechanism is INVESTIGATE,
+not REMOVE or RETAIN.
 
 ## Analysis
 
